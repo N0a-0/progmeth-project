@@ -1,0 +1,244 @@
+/* ---------- Global ---------- */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #1d2230;
+}
+
+.screen {
+    -fx-background-color: linear-gradient(to bottom, #2a3147, #161a24);
+}
+
+.title {
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f3d27a;
+}
+
+.subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #c9cfdf;
+}
+
+.message {
+    -fx-text-fill: #ffcf6e;
+    -fx-font-size: 14px;
+}
+
+/* ---------- Buttons ---------- */
+.primary-button, .secondary-button {
+    -fx-font-size: 15px;
+    -fx-padding: 8 24 8 24;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.primary-button {
+    -fx-background-color: #d9a43b;
+    -fx-text-fill: #1d1d1d;
+    -fx-font-weight: bold;
+}
+
+.primary-button:hover {
+    -fx-background-color: #f0bd52;
+}
+
+.secondary-button {
+    -fx-background-color: #3b4560;
+    -fx-text-fill: white;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #4b5878;
+}
+
+/* ---------- Cover (hot-seat) ---------- */
+.cover {
+    -fx-background-color: rgba(10, 12, 18, 0.95);
+}
+
+.cover-text {
+    -fx-font-size: 30px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Side panel ---------- */
+.side-panel {
+    -fx-background-color: rgba(0, 0, 0, 0.35);
+}
+
+.panel-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f3d27a;
+}
+
+.panel-text {
+    -fx-text-fill: #d7dbe8;
+}
+
+.mana-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6fb6ff;
+}
+
+/* ---------- Board ---------- */
+.board-row {
+    -fx-padding: 10;
+    -fx-background-radius: 14;
+}
+
+.enemy-board {
+    -fx-background-color: rgba(160, 60, 60, 0.15);
+}
+
+.my-board {
+    -fx-background-color: rgba(60, 120, 160, 0.15);
+}
+
+.hand-row {
+    -fx-padding: 8;
+}
+
+/* ---------- Cards in hand ---------- */
+.card {
+    -fx-background-color: #ece3cf;
+    -fx-background-radius: 10;
+    -fx-border-color: #6b5a3a;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+}
+
+.card:hover {
+    -fx-translate-y: -8;
+}
+
+.card.rarity-rare      { -fx-border-color: #3d7bd9; }
+.card.rarity-epic      { -fx-border-color: #9b4fd1; }
+.card.rarity-legendary { -fx-border-color: #e79b16; -fx-border-width: 3; }
+
+.card.playable {
+    -fx-effect: dropshadow(gaussian, #4cff7a, 12, 0.4, 0, 0);
+}
+
+.card.marked {
+    -fx-effect: dropshadow(gaussian, #ff4c4c, 14, 0.6, 0, 0);
+    -fx-opacity: 0.85;
+}
+
+.card-cost {
+    -fx-background-color: #2d6fd1;
+    -fx-background-radius: 20;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-min-width: 24;
+    -fx-alignment: center;
+}
+
+.card-blood {
+    -fx-text-fill: #b3202a;
+    -fx-font-weight: bold;
+}
+
+.card-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-text-fill: #2b2216;
+}
+
+.card-type {
+    -fx-font-size: 10px;
+    -fx-text-fill: #7a6a4f;
+}
+
+.card-description {
+    -fx-font-size: 11px;
+    -fx-text-fill: #3a3022;
+}
+
+.card-stats {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #2b2216;
+}
+
+/* ---------- Minions and heroes ---------- */
+.character {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 2;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+}
+
+.minion {
+    -fx-background-color: #3e4a66;
+    -fx-border-color: #8d9ab8;
+}
+
+.hero {
+    -fx-background-color: #4a3b2a;
+    -fx-border-color: #d9a43b;
+}
+
+.minion-name, .hero-name {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.minion-status {
+    -fx-text-fill: #b8c4ff;
+    -fx-font-size: 11px;
+}
+
+.hero-weapon {
+    -fx-text-fill: #e8e8e8;
+    -fx-font-size: 11px;
+}
+
+.stat-attack {
+    -fx-text-fill: #ffd34d;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.stat-health {
+    -fx-text-fill: #ff6b6b;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.stat-armor {
+    -fx-text-fill: #c0c8d8;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.character.damaged .stat-health {
+    -fx-text-fill: #ff2e2e;
+}
+
+/* Highlight states set by GameScreen */
+.character.ready {
+    -fx-effect: dropshadow(gaussian, #4cff7a, 14, 0.5, 0, 0);
+}
+
+.character.selected {
+    -fx-border-color: #4cff7a;
+    -fx-border-width: 3;
+    -fx-translate-y: -6;
+}
+
+.character.targetable:hover {
+    -fx-effect: dropshadow(gaussian, #ff4c4c, 16, 0.6, 0, 0);
+}
+
+.character.sacrificed {
+    -fx-border-color: #b3202a;
+    -fx-border-width: 3;
+    -fx-opacity: 0.7;
+}
