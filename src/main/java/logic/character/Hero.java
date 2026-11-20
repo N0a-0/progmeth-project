@@ -1,12 +1,12 @@
 package logic.character;
 
 /**
- * The player's hero. Has 30 health, armor that absorbs damage first,
+ * The player's hero. Has 20 health, armor that absorbs damage first,
  * an optional weapon and an optional hero power.
  */
 public class Hero extends GameCharacter {
 
-    public static final int DEFAULT_MAX_HEALTH = 30;
+    public static final int DEFAULT_MAX_HEALTH = 20;
 
     private int armor;
     private Weapon weapon;

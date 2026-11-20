@@ -80,7 +80,7 @@ class GameManagerTest {
         game.playCard(raider, PlayContext.none());
         Minion minion = first.getBoard().getMinions().getFirst();
         game.attack(minion, second.getHero());
-        assertEquals(28, second.getHero().getHealth());
+        assertEquals(18, second.getHero().getHealth());
     }
 
     @Test
@@ -145,7 +145,7 @@ class GameManagerTest {
 
     @Test
     void killingHeroEndsGame() throws InvalidActionException {
-        second.getHero().takeDamage(29);
+        second.getHero().takeDamage(18);
         TestHelper.giveMana(first, 5);
         Card bolt = addToHand(first, CardLibrary.fireBolt());
         game.playCard(bolt, PlayContext.withTarget(second.getHero()));

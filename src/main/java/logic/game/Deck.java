@@ -15,7 +15,7 @@ import java.util.Random;
  */
 public class Deck {
 
-    public static final int STANDARD_SIZE = 30;
+    public static final int STANDARD_SIZE = 20;
 
     private final List<Card> cards;
 

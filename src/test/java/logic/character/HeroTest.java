@@ -10,8 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class HeroTest {
 
     @Test
-    void heroStartsWithThirtyHealth() {
-        assertEquals(30, new Hero("H").getHealth());
+    void heroStartsWithTwentyHealth() {
+        assertEquals(20, new Hero("H").getHealth());
     }
 
     @Test
@@ -20,7 +20,7 @@ class HeroTest {
         hero.gainArmor(3);
         hero.takeDamage(5);
         assertEquals(0, hero.getArmor());
-        assertEquals(28, hero.getHealth());
+        assertEquals(18, hero.getHealth());
     }
 
     @Test
