@@ -52,6 +52,9 @@ public class GameScreen extends BaseScreen {
         POWER_TARGET     // the hero power is waiting for a target
     }
 
+    private static final String SURRENDER_TEXT = "Surrender";
+    private static final String SURRENDER_CONFIRM_TEXT = "Click again to surrender";
+
     private final GameManager game;
 
     private Mode mode = Mode.IDLE;
@@ -75,6 +78,9 @@ public class GameScreen extends BaseScreen {
     private final Button heroPowerButton = new Button();
     private final Button cancelButton = new Button("Cancel");
     private final Button endTurnButton = new Button("End Turn");
+    private final Button surrenderButton = new Button(SURRENDER_TEXT);
+    /** True after the first click on Surrender; the second click confirms. */
+    private boolean surrenderArmed;
 
     public GameScreen(GameManager game) {
         super("game");
@@ -134,11 +140,15 @@ public class GameScreen extends BaseScreen {
         endTurnButton.setMaxWidth(Double.MAX_VALUE);
         endTurnButton.setOnAction(event -> onEndTurn());
 
+        surrenderButton.getStyleClass().addAll("secondary-button", "danger-button");
+        surrenderButton.setMaxWidth(Double.MAX_VALUE);
+        surrenderButton.setOnAction(event -> onSurrenderClicked());
+
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
         VBox panel = new VBox(12, turnLabel, enemyInfo, spacer, message,
-                myInfo, manaLabel, heroPowerButton, cancelButton, endTurnButton);
+                myInfo, manaLabel, heroPowerButton, cancelButton, endTurnButton, surrenderButton);
         panel.getStyleClass().add("side-panel");
         panel.setPadding(new Insets(16));
         panel.setPrefWidth(230);
@@ -245,6 +255,7 @@ public class GameScreen extends BaseScreen {
     // ------------------------------------------------------------------
 
     private void onCardClicked(Card card) {
+        disarmSurrender();
         if (mode != Mode.IDLE) {
             cancelSelection();
         }
@@ -264,6 +275,7 @@ public class GameScreen extends BaseScreen {
     }
 
     private void onCharacterClicked(GameCharacter character, boolean mine) {
+        disarmSurrender();
         switch (mode) {
             case IDLE -> {
                 if (mine && character.canAttack()) {
@@ -343,6 +355,22 @@ public class GameScreen extends BaseScreen {
         refresh();
     }
 
+    /** First click asks for confirmation, second click gives up the game. */
+    private void onSurrenderClicked() {
+        if (!surrenderArmed) {
+            cancelSelection();
+            surrenderArmed = true;
+            surrenderButton.setText(SURRENDER_CONFIRM_TEXT);
+            return;
+        }
+        doAction(game::surrender);
+    }
+
+    private void disarmSurrender() {
+        surrenderArmed = false;
+        surrenderButton.setText(SURRENDER_TEXT);
+    }
+
     private void cancelSelection() {
         resetMode();
         showMessage("");
@@ -350,6 +378,7 @@ public class GameScreen extends BaseScreen {
     }
 
     private void resetMode() {
+        disarmSurrender();
         mode = Mode.IDLE;
         selectedAttacker = null;
         pendingCard = null;

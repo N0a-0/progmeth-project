@@ -212,6 +212,13 @@ public class GameManager {
         checkGameOver();
     }
 
+    /** The current player gives up, so the opponent wins immediately. */
+    public void surrender() throws InvalidActionException {
+        requirePlaying();
+        winner = getOpponentOf(getCurrentPlayer());
+        phase = Phase.GAME_OVER;
+    }
+
     // ------------------------------------------------------------------
     // Rules helpers
     // ------------------------------------------------------------------
