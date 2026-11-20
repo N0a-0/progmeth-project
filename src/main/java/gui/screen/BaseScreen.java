@@ -1,12 +1,17 @@
 package gui.screen;
 
 import gui.Refreshable;
+import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
+import javafx.animation.SequentialTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 /**
  * Base class of every screen. A screen is a StackPane so a full-screen
@@ -15,7 +20,13 @@ import javafx.scene.layout.VBox;
  */
 public abstract class BaseScreen extends StackPane implements Refreshable {
 
+    /** How long a banner stays fully visible, in seconds. */
+    private static final double BANNER_HOLD_SECONDS = 1.6;
+    private static final double BANNER_FADE_SECONDS = 0.3;
+
     private VBox cover;
+    private Node banner;
+    private SequentialTransition bannerAnimation;
 
     protected BaseScreen(String styleClass) {
         getStyleClass().addAll("screen", styleClass);
@@ -61,6 +72,54 @@ public abstract class BaseScreen extends StackPane implements Refreshable {
         if (cover != null) {
             getChildren().remove(cover);
             cover = null;
+        }
+    }
+
+    /**
+     * Shows a short message across the middle of the screen that fades out
+     * by itself. It has no button and does not block clicks, so the player
+     * can start acting immediately.
+     */
+    protected void showBanner(String title, String subtitle) {
+        hideBanner();
+        Label titleLabel = new Label(title);
+        titleLabel.getStyleClass().add("banner-title");
+        Label subtitleLabel = new Label(subtitle);
+        subtitleLabel.getStyleClass().add("banner-subtitle");
+
+        VBox box = new VBox(4, titleLabel, subtitleLabel);
+        box.setAlignment(Pos.CENTER);
+        box.getStyleClass().add("banner");
+        box.setMaxHeight(Region.USE_PREF_SIZE);
+        box.setMouseTransparent(true);
+        box.setOpacity(0);
+        banner = box;
+        getChildren().add(box);
+
+        FadeTransition fadeIn = new FadeTransition(Duration.seconds(BANNER_FADE_SECONDS), box);
+        fadeIn.setToValue(1);
+        PauseTransition hold = new PauseTransition(Duration.seconds(BANNER_HOLD_SECONDS));
+        FadeTransition fadeOut = new FadeTransition(Duration.seconds(BANNER_FADE_SECONDS), box);
+        fadeOut.setToValue(0);
+
+        bannerAnimation = new SequentialTransition(fadeIn, hold, fadeOut);
+        bannerAnimation.setOnFinished(event -> {
+            getChildren().remove(box);
+            if (banner == box) {
+                banner = null;
+            }
+        });
+        bannerAnimation.play();
+    }
+
+    protected void hideBanner() {
+        if (bannerAnimation != null) {
+            bannerAnimation.stop();
+            bannerAnimation = null;
+        }
+        if (banner != null) {
+            getChildren().remove(banner);
+            banner = null;
         }
     }
 }

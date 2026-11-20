@@ -251,3 +251,46 @@
 .danger-button:hover {
     -fx-background-color: #a33a45;
 }
+
+/* ---------- Turn banner (fades out by itself) ---------- */
+.banner {
+    -fx-background-color: linear-gradient(to right, transparent, rgba(10, 12, 18, 0.88) 20%, rgba(10, 12, 18, 0.88) 80%, transparent);
+    -fx-padding: 22 0 22 0;
+}
+
+.banner-title {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f3d27a;
+}
+
+.banner-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #c9cfdf;
+}
+
+/* ---------- Turn timer ---------- */
+.timer-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e8ecf5;
+}
+
+.timer-label.timer-warning {
+    -fx-text-fill: #ff5a5a;
+}
+
+.timer-bar > .track {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-background-radius: 6;
+}
+
+.timer-bar > .bar {
+    -fx-background-color: #4cc38a;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+}
+
+.timer-bar.timer-warning > .bar {
+    -fx-background-color: #ff5a5a;
+}

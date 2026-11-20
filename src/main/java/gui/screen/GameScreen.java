@@ -5,17 +5,22 @@ import gui.component.CardView;
 import gui.component.CharacterView;
 import gui.component.HeroView;
 import gui.component.MinionView;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 import logic.card.Card;
 import logic.card.MinionCard;
 import logic.card.PlayContext;
@@ -27,6 +32,7 @@ import logic.character.Minion;
 import logic.game.GameManager;
 import logic.game.InvalidActionException;
 import logic.game.Player;
+import logic.game.TurnTimer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +46,9 @@ import java.util.List;
  * - Click a card in hand to play it (targeted spells / blood cost minions ask for a choice).
  * - Click your minion or armed hero, then an enemy, to attack.
  * - Right click anywhere or press Cancel to stop the current selection.
+ *
+ * Each turn has a time limit (see {@link TurnTimer}). The countdown starts
+ * as soon as the previous turn ends; when it reaches zero the turn ends.
  */
 public class GameScreen extends BaseScreen {
 
@@ -54,8 +63,14 @@ public class GameScreen extends BaseScreen {
 
     private static final String SURRENDER_TEXT = "Surrender";
     private static final String SURRENDER_CONFIRM_TEXT = "Click again to surrender";
+    /** The timer turns red when this many seconds or fewer are left. */
+    private static final int TIMER_WARNING_SECONDS = 10;
+    private static final String TIMER_WARNING_CLASS = "timer-warning";
 
     private final GameManager game;
+    private final TurnTimer turnTimer = new TurnTimer();
+    /** Ticks once per second while a turn is running. */
+    private final Timeline clock = new Timeline(new KeyFrame(Duration.seconds(1), event -> onClockTick()));
 
     private Mode mode = Mode.IDLE;
     private GameCharacter selectedAttacker;
@@ -71,6 +86,8 @@ public class GameScreen extends BaseScreen {
 
     // Side panel
     private final Label turnLabel = new Label();
+    private final Label timerLabel = new Label();
+    private final ProgressBar timerBar = new ProgressBar(1);
     private final Label manaLabel = new Label();
     private final Label enemyInfo = new Label();
     private final Label myInfo = new Label();
@@ -91,7 +108,8 @@ public class GameScreen extends BaseScreen {
                 cancelSelection();
             }
         });
-        showTurnCover();
+        clock.setCycleCount(Animation.INDEFINITE);
+        beginTurn();
     }
 
     // ------------------------------------------------------------------
@@ -122,6 +140,9 @@ public class GameScreen extends BaseScreen {
 
     private Node buildSidePanel() {
         turnLabel.getStyleClass().add("panel-title");
+        timerLabel.getStyleClass().add("timer-label");
+        timerBar.getStyleClass().add("timer-bar");
+        timerBar.setMaxWidth(Double.MAX_VALUE);
         manaLabel.getStyleClass().add("mana-label");
         enemyInfo.getStyleClass().add("panel-text");
         myInfo.getStyleClass().add("panel-text");
@@ -147,7 +168,7 @@ public class GameScreen extends BaseScreen {
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
-        VBox panel = new VBox(12, turnLabel, enemyInfo, spacer, message,
+        VBox panel = new VBox(12, turnLabel, timerLabel, timerBar, enemyInfo, spacer, message,
                 myInfo, manaLabel, heroPowerButton, cancelButton, endTurnButton, surrenderButton);
         panel.getStyleClass().add("side-panel");
         panel.setPadding(new Insets(16));
@@ -346,13 +367,65 @@ public class GameScreen extends BaseScreen {
 
     private void onEndTurn() {
         cancelSelection();
-        if (doAction(game::endTurn)) {
-            showMessage("");
-            if (!game.isGameOver()) {
-                showTurnCover();
-            }
+        finishTurn();
+    }
+
+    // ------------------------------------------------------------------
+    // Turn timer
+    // ------------------------------------------------------------------
+
+    /** Starts the countdown for the current turn and announces the player. */
+    private void beginTurn() {
+        turnTimer.start(game.getTurnNumber());
+        updateTimerDisplay();
+        clock.playFromStart();
+        showBanner(game.getCurrentPlayer().getName() + "'s Turn",
+                "Time limit " + TurnTimer.format(turnTimer.getTimeLimit()));
+    }
+
+    /** Ends the current turn and, if the game goes on, starts the next one. */
+    private void finishTurn() {
+        clock.stop();
+        turnTimer.stop();
+        if (doAction(game::endTurn) && !game.isGameOver()) {
+            beginTurn();
         }
         refresh();
+    }
+
+    private void onClockTick() {
+        if (game.isGameOver()) {
+            clock.stop();
+            return;
+        }
+        boolean timeUp = turnTimer.tick(1);
+        updateTimerDisplay();
+        if (timeUp) {
+            onTimeUp();
+        }
+    }
+
+    /** Time ran out: drop any half-finished action and end the turn. */
+    private void onTimeUp() {
+        String name = game.getCurrentPlayer().getName();
+        cancelSelection();
+        finishTurn();
+        if (!game.isGameOver()) {
+            showMessage("Time's up! " + name + "'s turn ended.");
+        }
+    }
+
+    private void updateTimerDisplay() {
+        int remaining = turnTimer.getRemainingSeconds();
+        timerLabel.setText("Time " + TurnTimer.format(remaining));
+        timerBar.setProgress(turnTimer.getProgress());
+        boolean warning = remaining <= TIMER_WARNING_SECONDS;
+        for (Node node : List.of(timerLabel, timerBar)) {
+            node.getStyleClass().remove(TIMER_WARNING_CLASS);
+            if (warning) {
+                node.getStyleClass().add(TIMER_WARNING_CLASS);
+            }
+        }
     }
 
     /** First click asks for confirmation, second click gives up the game. */
@@ -416,6 +489,8 @@ public class GameScreen extends BaseScreen {
             return false;
         }
         if (game.isGameOver()) {
+            clock.stop();
+            hideBanner();
             SceneManager.showGameOver(game);
         }
         return true;
@@ -423,10 +498,5 @@ public class GameScreen extends BaseScreen {
 
     private void showMessage(String text) {
         message.setText(text);
-    }
-
-    /** Hides the board until the next player is ready (hot-seat). */
-    private void showTurnCover() {
-        showCover(game.getCurrentPlayer().getName() + "'s turn", "Start Turn", null);
     }
 }
