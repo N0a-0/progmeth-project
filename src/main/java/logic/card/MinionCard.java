@@ -1,0 +1,130 @@
+package logic.card;
+
+import logic.character.Minion;
+import logic.effect.Effect;
+import logic.game.Board;
+import logic.game.GameManager;
+import logic.game.InvalidActionException;
+import logic.game.Player;
+
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * A card that summons a minion to the board.
+ * A minion card may have a blood cost: the player must sacrifice that many
+ * of their own minions (in addition to paying mana) to play it.
+ */
+public class MinionCard extends Card {
+
+    private final int attack;
+    private final int health;
+    private final int bloodCost;
+    private final EnumSet<Keyword> keywords;
+    private final Effect deathrattle;
+    private final Effect endOfTurnEffect;
+
+    public MinionCard(String name, int manaCost, Rarity rarity, String description,
+                      int attack, int health, int bloodCost, Set<Keyword> keywords,
+                      Effect deathrattle, Effect endOfTurnEffect) {
+        super(name, manaCost, rarity, description);
+        if (attack < 0 || health <= 0) {
+            throw new IllegalArgumentException("Attack must be >= 0 and health must be > 0");
+        }
+        if (bloodCost < 0 || bloodCost > Board.MAX_SIZE) {
+            throw new IllegalArgumentException("Blood cost must be between 0 and " + Board.MAX_SIZE);
+        }
+        this.attack = attack;
+        this.health = health;
+        this.bloodCost = bloodCost;
+        this.keywords = (keywords == null || keywords.isEmpty())
+                ? EnumSet.noneOf(Keyword.class) : EnumSet.copyOf(keywords);
+        this.deathrattle = deathrattle;
+        this.endOfTurnEffect = endOfTurnEffect;
+    }
+
+    /** Convenience constructor for a plain minion without special effects. */
+    public MinionCard(String name, int manaCost, Rarity rarity, int attack, int health) {
+        this(name, manaCost, rarity, "", attack, health, 0, null, null, null);
+    }
+
+    @Override
+    public void validate(GameManager game, Player owner, PlayContext context)
+            throws InvalidActionException {
+        if (context.sacrifices().size() != bloodCost) {
+            throw new InvalidActionException(
+                    "This minion needs exactly " + bloodCost + " sacrifice(s)");
+        }
+        if (new HashSet<>(context.sacrifices()).size() != context.sacrifices().size()) {
+            throw new InvalidActionException("The same minion cannot be sacrificed twice");
+        }
+        for (Minion sacrifice : context.sacrifices()) {
+            if (!owner.getBoard().contains(sacrifice)) {
+                throw new InvalidActionException("You can only sacrifice your own minions on the board");
+            }
+        }
+        // Sacrificed minions leave the board first, so their slots can be reused.
+        if (owner.getBoard().size() - bloodCost >= Board.MAX_SIZE) {
+            throw new InvalidActionException("Your board is full");
+        }
+    }
+
+    @Override
+    public void play(GameManager game, Player owner, PlayContext context) {
+        Board board = owner.getBoard();
+        // Keep one slot for the new minion so deathrattle summons cannot take it.
+        board.reserveSlot();
+        try {
+            for (Minion sacrifice : context.sacrifices()) {
+                sacrifice.destroy();
+            }
+            // Sacrificed minions count as dead: their deathrattles resolve first.
+            game.processDeaths();
+        } finally {
+            board.releaseReservation();
+        }
+        board.add(createMinion(owner));
+    }
+
+    /** @return a new minion instance based on this card */
+    public Minion createMinion(Player owner) {
+        return new Minion(this, owner);
+    }
+
+    @Override
+    public MinionCard copy() {
+        return new MinionCard(getName(), getManaCost(), getRarity(), getDescription(),
+                attack, health, bloodCost, keywords, deathrattle, endOfTurnEffect);
+    }
+
+    public int getAttack() {
+        return attack;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public int getBloodCost() {
+        return bloodCost;
+    }
+
+    public boolean hasKeyword(Keyword keyword) {
+        return keywords.contains(keyword);
+    }
+
+    public Set<Keyword> getKeywords() {
+        return EnumSet.copyOf(keywords);
+    }
+
+    /** @return deathrattle effect, or {@code null} if this minion has none */
+    public Effect getDeathrattle() {
+        return deathrattle;
+    }
+
+    /** @return end-of-turn effect, or {@code null} if this minion has none */
+    public Effect getEndOfTurnEffect() {
+        return endOfTurnEffect;
+    }
+}
