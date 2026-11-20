@@ -1,18 +1,17 @@
 package gui;
 
 import gui.screen.BaseScreen;
+import gui.screen.DeckSelectScreen;
 import gui.screen.GameOverScreen;
 import gui.screen.GameScreen;
+import gui.screen.HeroSelectScreen;
 import gui.screen.MainMenuScreen;
 import gui.screen.MulliganScreen;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import logic.character.ArmorUpPower;
-import logic.character.Hero;
-import logic.game.DeckFactory;
 import logic.game.GameManager;
-import logic.game.Player;
+import logic.game.GameSetup;
 
 import java.net.URL;
 
@@ -60,14 +59,25 @@ public final class SceneManager {
         show(new MainMenuScreen());
     }
 
-    /** Creates two players with the pre-made deck and opens the mulligan of player 1. */
+    /**
+     * Starts the pre-game setup: Player 1 chooses hero and deck,
+     * then Player 2 does the same, then the mulligan begins.
+     */
     public static void startNewGame() {
-        // TODO: replace with real heroes and hero powers once they are decided.
-        Player first = new Player("Player 1", new Hero("Hero 1", new ArmorUpPower()),
-                DeckFactory.createStarterDeck());
-        Player second = new Player("Player 2", new Hero("Hero 2", new ArmorUpPower()),
-                DeckFactory.createStarterDeck());
-        GameManager game = new GameManager(first, second);
+        showHeroSelect(new GameSetup(), 0, false);
+    }
+
+    public static void showHeroSelect(GameSetup setup, int playerIndex, boolean showHandoverCover) {
+        show(new HeroSelectScreen(setup, playerIndex, showHandoverCover));
+    }
+
+    public static void showDeckSelect(GameSetup setup, int playerIndex) {
+        show(new DeckSelectScreen(setup, playerIndex));
+    }
+
+    /** Both players have chosen: build the game and open the mulligan of Player 1. */
+    public static void startGame(GameSetup setup) {
+        GameManager game = setup.createGame();
         game.startGame();
         show(new MulliganScreen(game, 0));
     }

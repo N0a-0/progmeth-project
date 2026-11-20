@@ -294,3 +294,98 @@
 .timer-bar.timer-warning > .bar {
     -fx-background-color: #ff5a5a;
 }
+
+/* ---------- Hero / deck selection ---------- */
+.choice-box {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-background-radius: 14;
+    -fx-border-color: #4b5878;
+    -fx-border-width: 2;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+    -fx-pref-width: 250;
+    -fx-min-height: 260;
+    -fx-cursor: hand;
+}
+
+.choice-box:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+
+.choice-box.choice-selected {
+    -fx-border-color: #f3d27a;
+    -fx-border-width: 3;
+    -fx-effect: dropshadow(gaussian, #f3d27a, 16, 0.4, 0, 0);
+}
+
+.choice-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f3d27a;
+}
+
+.choice-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #d7dbe8;
+    -fx-text-alignment: center;
+}
+
+.choice-power {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6fb6ff;
+    -fx-text-alignment: center;
+}
+
+.choice-cardlist {
+    -fx-font-size: 12px;
+    -fx-text-fill: #c9cfdf;
+    -fx-line-spacing: 2;
+}
+
+/* ---------- Hero portrait ---------- */
+.hero-portrait {
+    -fx-background-color: #2a2f40;
+}
+
+.hero-portrait-letter {
+    -fx-text-fill: #f3d27a;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Hero health badge (bottom-right of the hero frame) ---------- */
+.hero-health-badge {
+    -fx-background-color: #b3202a;
+    -fx-background-radius: 16;
+    -fx-border-color: #f3d27a;
+    -fx-border-width: 2;
+    -fx-border-radius: 16;
+    -fx-min-width: 34;
+    -fx-min-height: 30;
+    -fx-alignment: center;
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.character.damaged .hero-health-badge {
+    -fx-text-fill: #ffd0d0;
+}
+
+/* ---------- Hero armor badge (shield shape, above the health badge) ---------- */
+.hero-armor-badge {
+    -fx-shape: "M 0 2 Q 10 0 20 2 L 20 12 Q 20 21 10 26 Q 0 21 0 12 Z";
+    -fx-scale-shape: true;
+    -fx-background-color: linear-gradient(to bottom, #d5dbe6, #7d8799);
+    -fx-border-color: #3a4152;
+    -fx-border-width: 2;
+    -fx-min-width: 32;
+    -fx-min-height: 36;
+    -fx-pref-width: 32;
+    -fx-pref-height: 36;
+    -fx-padding: 0 0 4 0;
+    -fx-alignment: center;
+    -fx-text-fill: #1d2230;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}

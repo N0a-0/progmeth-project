@@ -11,6 +11,8 @@ public class Hero extends GameCharacter {
     private int armor;
     private Weapon weapon;
     private HeroPower heroPower;
+    /** Classpath path of the portrait image, or {@code null} for no picture. */
+    private String portraitPath;
 
     public Hero(String name, HeroPower heroPower) {
         super(name, DEFAULT_MAX_HEALTH);
@@ -87,5 +89,13 @@ public class Hero extends GameCharacter {
 
     public void setHeroPower(HeroPower heroPower) {
         this.heroPower = heroPower;
+    }
+
+    public String getPortraitPath() {
+        return portraitPath;
+    }
+
+    public void setPortraitPath(String portraitPath) {
+        this.portraitPath = portraitPath;
     }
 }
