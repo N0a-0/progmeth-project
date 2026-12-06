@@ -14,6 +14,7 @@ public final class HeroRoster {
     private static final List<HeroDefinition> HEROES = List.of(
             new HeroDefinition("Iron Knight",
                     "A sturdy defender who outlasts the enemy.",
+                    "/images/heroes/iron_knight.jpg",
                     ArmorUpPower::new, // TODO: real hero power
                     List.of(
                             new DeckDefinition("Shield Wall",
@@ -25,6 +26,7 @@ public final class HeroRoster {
 
             new HeroDefinition("Flame Mage",
                     "A spellcaster who burns the board.",
+                    "/images/heroes/flame_mage.jpg",
                     ArmorUpPower::new, // TODO: real hero power
                     List.of(
                             new DeckDefinition("Fire Storm",
@@ -48,6 +50,7 @@ public final class HeroRoster {
 
             new HeroDefinition("Shadow Hunter",
                     "A fast attacker who hits the enemy hero early.",
+                    "/images/heroes/shadow_hunter.jpg",
                     ArmorUpPower::new, // TODO: real hero power
                     List.of(
                             new DeckDefinition("Rush",
