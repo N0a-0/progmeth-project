@@ -1,6 +1,8 @@
 package gui.screen;
 
 import gui.SceneManager;
+import gui.SoundManager;
+import gui.SoundManager.Sfx;
 import gui.component.CardView;
 import gui.component.CharacterView;
 import gui.component.HeroView;
@@ -331,7 +333,7 @@ public class GameScreen extends BaseScreen {
                     }
                     return;
                 }
-                doAction(() -> game.attack(selectedAttacker, character));
+                doAction(() -> game.attack(selectedAttacker, character), Sfx.ATTACK);
                 resetMode();
             }
             case SPELL_TARGET -> {
@@ -339,7 +341,7 @@ public class GameScreen extends BaseScreen {
                 resetMode();
             }
             case POWER_TARGET -> {
-                doAction(() -> game.useHeroPower(character));
+                doAction(() -> game.useHeroPower(character), Sfx.HERO_POWER);
                 resetMode();
             }
             case SACRIFICE -> {
@@ -394,7 +396,7 @@ public class GameScreen extends BaseScreen {
             mode = Mode.POWER_TARGET;
             showMessage("Choose a target for " + power.getName());
         } else {
-            doAction(() -> game.useHeroPower((Damageable) null));
+            doAction(() -> game.useHeroPower((Damageable) null), Sfx.HERO_POWER);
         }
         refresh();
     }
@@ -413,6 +415,7 @@ public class GameScreen extends BaseScreen {
         turnTimer.start(game.getTurnNumber());
         updateTimerDisplay();
         clock.playFromStart();
+        SoundManager.play(Sfx.TURN_START);
         showBanner(game.getCurrentPlayer().getName() + "'s Turn",
                 "Time limit " + TurnTimer.format(turnTimer.getTimeLimit()));
     }
@@ -436,6 +439,9 @@ public class GameScreen extends BaseScreen {
         updateTimerDisplay();
         if (timeUp) {
             onTimeUp();
+        } else if (turnTimer.getRemainingSeconds() <= TIMER_WARNING_SECONDS) {
+            // Tick every second during the last seconds to warn the player.
+            SoundManager.play(Sfx.TIMER_TICK);
         }
     }
 
@@ -498,7 +504,7 @@ public class GameScreen extends BaseScreen {
 
     private void playCard(Card card, PlayContext context) {
         String name = card.getName();
-        if (doAction(() -> game.playCard(card, context))) {
+        if (doAction(() -> game.playCard(card, context), Sfx.CARD_PLAY)) {
             showMessage("Played " + name);
         }
     }
@@ -516,12 +522,24 @@ public class GameScreen extends BaseScreen {
      * @return true if the action succeeded
      */
     private boolean doAction(GameAction action) {
+        return doAction(action, null);
+    }
+
+    /**
+     * Same as {@link #doAction(GameAction)}, and plays a sound when the action
+     * succeeds or the error sound when it is rejected.
+     *
+     * @param successSound sound to play on success, or null for none
+     */
+    private boolean doAction(GameAction action, Sfx successSound) {
         try {
             action.run();
         } catch (InvalidActionException e) {
+            SoundManager.play(Sfx.ERROR);
             showMessage(e.getMessage());
             return false;
         }
+        SoundManager.play(successSound);
         if (game.isGameOver()) {
             clock.stop();
             hideBanner();

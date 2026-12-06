@@ -7,7 +7,10 @@ import gui.screen.GameScreen;
 import gui.screen.HeroSelectScreen;
 import gui.screen.MainMenuScreen;
 import gui.screen.MulliganScreen;
+import javafx.event.ActionEvent;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import logic.game.GameManager;
@@ -43,6 +46,14 @@ public final class SceneManager {
         } else {
             System.err.println("Stylesheet not found: " + STYLESHEET);
         }
+        // Every button in the game makes a click sound, so screens do not need to do it themselves.
+        scene.addEventFilter(ActionEvent.ACTION, event -> SoundManager.play(SoundManager.Sfx.CLICK));
+        // Press M on any screen to mute or unmute.
+        scene.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.M) {
+                SoundManager.toggleMute();
+            }
+        });
         stage.setScene(scene);
     }
 
@@ -56,6 +67,7 @@ public final class SceneManager {
     }
 
     public static void showMainMenu() {
+        SoundManager.playMusic(SoundManager.Music.MENU);
         show(new MainMenuScreen());
     }
 
@@ -64,6 +76,7 @@ public final class SceneManager {
      * then Player 2 does the same, then the mulligan begins.
      */
     public static void startNewGame() {
+        SoundManager.playMusic(SoundManager.Music.MENU);
         showHeroSelect(new GameSetup(), 0, false);
     }
 
@@ -87,10 +100,13 @@ public final class SceneManager {
     }
 
     public static void showGame(GameManager game) {
+        SoundManager.playMusic(SoundManager.Music.BATTLE);
         show(new GameScreen(game));
     }
 
     public static void showGameOver(GameManager game) {
+        SoundManager.stopMusic();
+        SoundManager.play(SoundManager.Sfx.VICTORY);
         show(new GameOverScreen(game));
     }
 
