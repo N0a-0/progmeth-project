@@ -1,6 +1,7 @@
 package gui.screen;
 
 import gui.SceneManager;
+import gui.component.HeroPortrait;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.layout.VBox;
@@ -13,6 +14,8 @@ import logic.game.HeroRoster;
  * A player chooses one of the heroes. Next step is {@link DeckSelectScreen}.
  */
 public class HeroSelectScreen extends SelectionScreen<HeroDefinition> {
+
+    private static final double PORTRAIT_SIZE = 150;
 
     private final GameSetup setup;
     private final int playerIndex;
@@ -49,6 +52,7 @@ public class HeroSelectScreen extends SelectionScreen<HeroDefinition> {
                 + power.getDescription();
 
         VBox box = new VBox(10,
+                new HeroPortrait(hero.getPortraitPath(), hero.getName(), PORTRAIT_SIZE),
                 styledLabel(hero.getName(), "choice-title"),
                 styledLabel(hero.getDescription(), "choice-text"),
                 styledLabel(powerText, "choice-power"),
