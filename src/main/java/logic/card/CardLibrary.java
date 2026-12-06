@@ -34,6 +34,11 @@ public final class CardLibrary {
         return new MinionCard("Hound Pup", 1, Rarity.COMMON, 1, 1);
     }
 
+    /** Token summoned by Squealer's hero power. Not part of any deck. */
+    public static MinionCard rat() {
+        return new MinionCard("Rat", 1, Rarity.COMMON, 1, 1);
+    }
+
     // ---------------- Minions ----------------
 
     public static MinionCard emberImp() {

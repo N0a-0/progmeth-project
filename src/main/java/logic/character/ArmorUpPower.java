@@ -4,19 +4,18 @@ import logic.game.GameManager;
 import logic.game.Player;
 
 /**
- * Example hero power: gain armor. Placeholder until the real hero powers are designed.
+ * Iron Knight's hero power: gain 2 armor.
  */
 public class ArmorUpPower extends HeroPower {
 
-    private final int armorAmount;
+    private static final int ARMOR_AMOUNT = 2;
 
     public ArmorUpPower() {
-        super("Armor Up", 2);
-        this.armorAmount = 2;
+        super("Armor Up", 2, "Gain " + ARMOR_AMOUNT + " armor.");
     }
 
     @Override
     protected void activate(GameManager game, Player owner, Damageable target) {
-        owner.getHero().gainArmor(armorAmount);
+        owner.getHero().gainArmor(ARMOR_AMOUNT);
     }
 }

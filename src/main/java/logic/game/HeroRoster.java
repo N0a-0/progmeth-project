@@ -1,13 +1,16 @@
 package logic.game;
 
 import logic.character.ArmorUpPower;
+import logic.character.CallRatPower;
+import logic.character.FireSparkPower;
+import logic.character.ShadowShotPower;
 
 import java.util.List;
 
 /**
  * All heroes that can be chosen, each with 2 pre-made decks.
- * Hero powers are placeholders (Armor Up) until the real ones are designed;
- * to change one, replace ArmorUpPower::new with the new power's constructor.
+ * Each hero has its own hero power (a subclass of HeroPower);
+ * to change one, replace the power's constructor reference below.
  */
 public final class HeroRoster {
 
@@ -15,7 +18,7 @@ public final class HeroRoster {
             new HeroDefinition("Iron Knight",
                     "A sturdy defender who outlasts the enemy.",
                     "/images/heroes/iron_knight.jpg",
-                    ArmorUpPower::new, // TODO: real hero power
+                    ArmorUpPower::new,
                     List.of(
                             new DeckDefinition("Shield Wall",
                                     "Big-health minions, armor and healing.",
@@ -27,7 +30,7 @@ public final class HeroRoster {
             new HeroDefinition("Flame Mage",
                     "A spellcaster who burns the board.",
                     "/images/heroes/flame_mage.jpg",
-                    ArmorUpPower::new, // TODO: real hero power
+                    FireSparkPower::new,
                     List.of(
                             new DeckDefinition("Fire Storm",
                                     "Damage spells backed by cheap minions.",
@@ -39,7 +42,7 @@ public final class HeroRoster {
             new HeroDefinition("Squealer",
                     "Floods the board with minions, then sacrifices them for monsters.",
                     "/images/heroes/squealer.png",
-                    ArmorUpPower::new, // TODO: real hero power
+                    CallRatPower::new,
                     List.of(
                             new DeckDefinition("Blood Feast",
                                     "Almost all minions. Fill the board, then trade it for blood-cost giants.",
@@ -51,7 +54,7 @@ public final class HeroRoster {
             new HeroDefinition("Shadow Hunter",
                     "A fast attacker who hits the enemy hero early.",
                     "/images/heroes/shadow_hunter.jpg",
-                    ArmorUpPower::new, // TODO: real hero power
+                    ShadowShotPower::new,
                     List.of(
                             new DeckDefinition("Rush",
                                     "Charge minions and burn to end the game fast.",

@@ -16,6 +16,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.Tooltip;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -208,6 +209,7 @@ public class GameScreen extends BaseScreen {
             heroPowerButton.setDisable(true);
         } else {
             heroPowerButton.setText(power.getName() + " (" + power.getManaCost() + ")");
+            heroPowerButton.setTooltip(new Tooltip(power.getDescription()));
             heroPowerButton.setDisable(power.isUsedThisTurn()
                     || !me.getMana().canAfford(power.getManaCost()));
         }

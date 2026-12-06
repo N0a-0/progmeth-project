@@ -206,6 +206,7 @@ public class GameManager {
         if (power.requiresTarget() && (target == null || target.isDead())) {
             throw new InvalidActionException("Choose a valid target");
         }
+        power.validate(this, current);
         current.getMana().spend(power.getManaCost());
         power.use(this, current, target);
         processDeaths();
