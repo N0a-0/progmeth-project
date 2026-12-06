@@ -132,9 +132,10 @@ public class GameScreen extends BaseScreen {
         handRow.getStyleClass().add("hand-row");
         handRow.setMinHeight(CardView.HEIGHT + 16);
 
-        VBox field = new VBox(10, enemyHeroRow, enemyBoard, myBoard, myHeroRow, handRow);
+        // Small gaps so the whole field (about 750px) fits the 760px window.
+        VBox field = new VBox(4, enemyHeroRow, enemyBoard, myBoard, myHeroRow, handRow);
         field.setAlignment(Pos.CENTER);
-        field.setPadding(new Insets(10));
+        field.setPadding(new Insets(4));
 
         BorderPane root = new BorderPane();
         root.setCenter(field);

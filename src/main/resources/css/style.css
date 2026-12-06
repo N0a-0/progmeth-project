@@ -104,14 +104,18 @@
 
 /* ---------- Cards in hand ---------- */
 .card {
-    -fx-background-color: #ece3cf;
+    -fx-background-color: linear-gradient(to bottom, #f3ead6, #dccdab);
     -fx-background-radius: 10;
     -fx-border-color: #6b5a3a;
     -fx-border-width: 2;
     -fx-border-radius: 10;
-    -fx-padding: 6;
+    -fx-padding: 0;
     -fx-cursor: hand;
 }
+
+/* A light tint per card type, so the type is visible at a glance */
+.card.type-spell  { -fx-background-color: linear-gradient(to bottom, #e9ebf5, #c9cde3); }
+.card.type-weapon { -fx-background-color: linear-gradient(to bottom, #eceae6, #cfc9bf); }
 
 .card:hover {
     -fx-translate-y: -8;
@@ -130,40 +134,107 @@
     -fx-opacity: 0.85;
 }
 
-.card-cost {
-    -fx-background-color: #2d6fd1;
-    -fx-background-radius: 20;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-min-width: 24;
-    -fx-alignment: center;
+/* Picture frame (placeholder colours are used until the image file exists) */
+.card-art {
+    -fx-background-radius: 7;
+    -fx-border-color: #4a3d27;
+    -fx-border-width: 2;
+    -fx-border-radius: 7;
 }
 
-.card-blood {
-    -fx-text-fill: #b3202a;
-    -fx-font-weight: bold;
+.card-art.art-minion { -fx-background-color: linear-gradient(to bottom, #6f9460, #2f4a28); }
+.card-art.art-spell  { -fx-background-color: linear-gradient(to bottom, #6a7fd0, #2b3368); }
+.card-art.art-weapon { -fx-background-color: linear-gradient(to bottom, #9aa0aa, #464b55); }
+.card-art.art-other  { -fx-background-color: #555555; }
+
+.card-art-icon {
+    -fx-font-size: 30px;
+    -fx-text-fill: rgba(255, 255, 255, 0.35);
 }
 
-.card-name {
+/* Name banner that overlaps the bottom of the picture */
+.card-name-ribbon {
+    -fx-background-color: linear-gradient(to bottom, #5a4325, #3a2a16);
+    -fx-background-radius: 4;
+    -fx-border-color: #d9b36a;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-text-fill: #fff4dc;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-font-size: 13px;
-    -fx-text-fill: #2b2216;
+    -fx-padding: 0 3 0 3;
 }
 
-.card-type {
-    -fx-font-size: 10px;
-    -fx-text-fill: #7a6a4f;
+.card-name-ribbon.long-name {
+    -fx-font-size: 9.5px;
 }
+
+/* Small diamond under the name */
+.rarity-gem {
+    -fx-border-color: #3a2a16;
+    -fx-border-width: 1;
+}
+
+.gem-common    { -fx-background-color: #f2f2f2; }
+.gem-rare      { -fx-background-color: #3d7bd9; }
+.gem-epic      { -fx-background-color: #9b4fd1; }
+.gem-legendary { -fx-background-color: #f0a51c; }
 
 .card-description {
-    -fx-font-size: 11px;
+    -fx-font-size: 10px;
     -fx-text-fill: #3a3022;
 }
 
-.card-stats {
-    -fx-font-weight: bold;
+.card-type {
+    -fx-font-size: 9px;
+    -fx-text-fill: #7a6a4f;
+}
+
+/* Round number badges in the corners */
+.card-badge {
     -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 13;
+    -fx-border-radius: 13;
+    -fx-border-width: 2;
+}
+
+.card-cost-gem {
+    -fx-background-color: radial-gradient(center 40% 35%, radius 70%, #6fb0ff, #1f56b8);
+    -fx-border-color: #cfe3ff;
+    -fx-text-fill: white;
+}
+
+.card-attack-badge {
+    -fx-background-color: radial-gradient(center 40% 35%, radius 70%, #ffe27a, #d79a12);
+    -fx-border-color: #5a4325;
     -fx-text-fill: #2b2216;
+}
+
+.card-health-badge {
+    -fx-background-color: radial-gradient(center 40% 35%, radius 70%, #ff7a7a, #b3202a);
+    -fx-border-color: #5a1a1f;
+    -fx-text-fill: white;
+}
+
+/* Blood cost: drop shape in the top-right corner */
+.card-blood-badge {
+    -fx-shape: "M 10 0 C 10 0 0 11 0 17 A 10 10 0 0 0 20 17 C 20 11 10 0 10 0 Z";
+    -fx-scale-shape: true;
+    -fx-background-color: linear-gradient(to bottom, #e0303b, #7a0f16);
+    -fx-border-color: #3a0a0e;
+    -fx-text-fill: white;
+    -fx-padding: 6 0 0 0;
+}
+
+/* Weapon durability: shield shape, same as the hero armor badge */
+.card-durability-badge {
+    -fx-shape: "M 0 2 Q 10 0 20 2 L 20 12 Q 20 21 10 26 Q 0 21 0 12 Z";
+    -fx-scale-shape: true;
+    -fx-background-color: linear-gradient(to bottom, #d5dbe6, #7d8799);
+    -fx-border-color: #3a4152;
+    -fx-text-fill: #1d2230;
+    -fx-padding: 0 0 3 0;
 }
 
 /* ---------- Minions and heroes ---------- */
@@ -190,26 +261,31 @@
     -fx-font-weight: bold;
 }
 
-.minion-status {
-    -fx-text-fill: #b8c4ff;
+.minion-name {
     -fx-font-size: 11px;
+}
+
+.minion-name.long-name {
+    -fx-font-size: 9.5px;
+}
+
+.minion-keywords {
+    -fx-text-fill: #b8c4ff;
+    -fx-font-size: 9px;
+}
+
+/* Dark layer over the picture while the minion has summoning sickness */
+.minion-sleep {
+    -fx-background-color: rgba(0, 0, 0, 0.45);
+    -fx-background-radius: 7;
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
 }
 
 .hero-weapon {
     -fx-text-fill: #e8e8e8;
     -fx-font-size: 11px;
-}
-
-.stat-attack {
-    -fx-text-fill: #ffd34d;
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-}
-
-.stat-health {
-    -fx-text-fill: #ff6b6b;
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
 }
 
 .stat-armor {
@@ -218,8 +294,9 @@
     -fx-font-weight: bold;
 }
 
-.character.damaged .stat-health {
-    -fx-text-fill: #ff2e2e;
+/* Damaged minion: health number turns yellow, like in Hearthstone's "hurt" state */
+.character.damaged .card-health-badge {
+    -fx-text-fill: #ffe14d;
 }
 
 /* Highlight states set by GameScreen */

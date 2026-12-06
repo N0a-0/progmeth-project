@@ -1,15 +1,12 @@
 package gui.component;
 
+import gui.ImageCache;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
-
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Square hero picture with rounded corners. Tall images are cropped to a
@@ -18,16 +15,13 @@ import java.util.Map;
  */
 public class HeroPortrait extends StackPane {
 
-    /** Images are loaded once and shared, since the same hero is drawn every refresh. */
-    private static final Map<String, Image> CACHE = new HashMap<>();
-
     public HeroPortrait(String imagePath, String heroName, double size) {
         getStyleClass().add("hero-portrait");
         setPrefSize(size, size);
         setMinSize(size, size);
         setMaxSize(size, size);
 
-        Image image = loadImage(imagePath);
+        Image image = ImageCache.get(imagePath, true);
         if (image != null) {
             ImageView view = new ImageView(image);
             view.setViewport(squareViewport(image));
@@ -59,26 +53,5 @@ public class HeroPortrait extends StackPane {
         double x = (w - side) / 2;
         double y = (h > w) ? (h - side) * 0.35 : 0;
         return new Rectangle2D(x, y, side, side);
-    }
-
-    private static Image loadImage(String path) {
-        if (path == null) {
-            return null;
-        }
-        if (CACHE.containsKey(path)) {
-            return CACHE.get(path);
-        }
-        Image image = null;
-        try (InputStream in = HeroPortrait.class.getResourceAsStream(path)) {
-            if (in != null) {
-                image = new Image(in);
-            } else {
-                System.err.println("Hero image not found: " + path);
-            }
-        } catch (Exception e) {
-            System.err.println("Cannot load hero image " + path + ": " + e.getMessage());
-        }
-        CACHE.put(path, image);
-        return image;
     }
 }
