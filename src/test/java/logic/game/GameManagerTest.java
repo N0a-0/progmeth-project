@@ -67,8 +67,8 @@ class GameManagerTest {
 
     @Test
     void newMinionHasSummoningSickness() throws InvalidActionException {
-        Card imp = addToHand(first, CardLibrary.emberImp());
-        game.playCard(imp, PlayContext.none());
+        Card scout = addToHand(first, CardLibrary.riverScout());
+        game.playCard(scout, PlayContext.none());
         Minion minion = first.getBoard().getMinions().getFirst();
         assertFalse(minion.canAttack());
     }

@@ -2,12 +2,14 @@ package gui.component;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.HBox;
 import logic.card.Keyword;
 import logic.character.Minion;
 
 /**
  * A minion on the board: name, attack / health and status icons.
+ * Hovering shows the card text (e.g. its Deathrattle).
  */
 public class MinionView extends CharacterView<Minion> {
 
@@ -32,6 +34,11 @@ public class MinionView extends CharacterView<Minion> {
         HBox stats = new HBox(16, attack, health);
         stats.setAlignment(Pos.CENTER);
         getChildren().addAll(status, name, stats);
+
+        String text = minion.getCard().getDescription();
+        if (!text.isBlank()) {
+            Tooltip.install(this, new Tooltip(minion.getName() + "\n" + text));
+        }
         refresh();
     }
 
@@ -47,7 +54,10 @@ public class MinionView extends CharacterView<Minion> {
             icons += "Zzz ";
         }
         if (minion.hasKeyword(Keyword.CHARGE)) {
-            icons += "Charge";
+            icons += "Charge ";
+        }
+        if (minion.hasDeathrattle()) {
+            icons += "Deathrattle";
         }
         status.setText(icons.trim());
         setStyleFlag("damaged", minion.getHealth() < minion.getMaxHealth());

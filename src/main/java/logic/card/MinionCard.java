@@ -1,5 +1,6 @@
 package logic.card;
 
+import logic.character.Damageable;
 import logic.character.Minion;
 import logic.effect.Effect;
 import logic.game.Board;
@@ -15,6 +16,13 @@ import java.util.Set;
  * A card that summons a minion to the board.
  * A minion card may have a blood cost: the player must sacrifice that many
  * of their own minions (in addition to paying mana) to play it.
+ * <p>
+ * A minion may also have:
+ * <ul>
+ *   <li>a Battlecry: triggers only when the card is played from the hand
+ *       (not when the minion is summoned by another effect);</li>
+ *   <li>a Deathrattle: triggers when the minion dies (including when it is sacrificed).</li>
+ * </ul>
  */
 public class MinionCard extends Card {
 
@@ -22,12 +30,13 @@ public class MinionCard extends Card {
     private final int health;
     private final int bloodCost;
     private final EnumSet<Keyword> keywords;
+    private final Effect battlecry;
     private final Effect deathrattle;
     private final Effect endOfTurnEffect;
 
     public MinionCard(String name, int manaCost, Rarity rarity, String description,
                       int attack, int health, int bloodCost, Set<Keyword> keywords,
-                      Effect deathrattle, Effect endOfTurnEffect) {
+                      Effect battlecry, Effect deathrattle, Effect endOfTurnEffect) {
         super(name, manaCost, rarity, description);
         if (attack < 0 || health <= 0) {
             throw new IllegalArgumentException("Attack must be >= 0 and health must be > 0");
@@ -40,13 +49,14 @@ public class MinionCard extends Card {
         this.bloodCost = bloodCost;
         this.keywords = (keywords == null || keywords.isEmpty())
                 ? EnumSet.noneOf(Keyword.class) : EnumSet.copyOf(keywords);
+        this.battlecry = battlecry;
         this.deathrattle = deathrattle;
         this.endOfTurnEffect = endOfTurnEffect;
     }
 
     /** Convenience constructor for a plain minion without special effects. */
     public MinionCard(String name, int manaCost, Rarity rarity, int attack, int health) {
-        this(name, manaCost, rarity, "", attack, health, 0, null, null, null);
+        this(name, manaCost, rarity, "", attack, health, 0, null, null, null, null);
     }
 
     @Override
@@ -68,6 +78,22 @@ public class MinionCard extends Card {
         if (owner.getBoard().size() - bloodCost >= Board.MAX_SIZE) {
             throw new InvalidActionException("Your board is full");
         }
+        if (battlecryRequiresTarget()) {
+            validateBattlecryTarget(context);
+        }
+    }
+
+    private void validateBattlecryTarget(PlayContext context) throws InvalidActionException {
+        Damageable target = context.target();
+        if (target == null) {
+            throw new InvalidActionException("Choose a target for the Battlecry");
+        }
+        if (target.isDead()) {
+            throw new InvalidActionException("The target is already dead");
+        }
+        if (target instanceof Minion minion && context.sacrifices().contains(minion)) {
+            throw new InvalidActionException("You cannot target a minion you are sacrificing");
+        }
     }
 
     @Override
@@ -85,6 +111,13 @@ public class MinionCard extends Card {
             board.releaseReservation();
         }
         board.add(createMinion(owner));
+
+        // Battlecry happens after the minion is on the board. Deaths it causes
+        // are resolved by GameManager right after this method returns.
+        if (battlecry != null) {
+            Damageable target = battlecryRequiresTarget() ? context.target() : null;
+            battlecry.apply(game, owner, target);
+        }
     }
 
     /** @return a new minion instance based on this card */
@@ -95,7 +128,7 @@ public class MinionCard extends Card {
     @Override
     public MinionCard copy() {
         return new MinionCard(getName(), getManaCost(), getRarity(), getDescription(),
-                attack, health, bloodCost, keywords, deathrattle, endOfTurnEffect);
+                attack, health, bloodCost, keywords, battlecry, deathrattle, endOfTurnEffect);
     }
 
     public int getAttack() {
@@ -116,6 +149,24 @@ public class MinionCard extends Card {
 
     public Set<Keyword> getKeywords() {
         return EnumSet.copyOf(keywords);
+    }
+
+    /** @return battlecry effect, or {@code null} if this minion has none */
+    public Effect getBattlecry() {
+        return battlecry;
+    }
+
+    public boolean hasBattlecry() {
+        return battlecry != null;
+    }
+
+    /** @return true if the player must choose a target for the battlecry */
+    public boolean battlecryRequiresTarget() {
+        return battlecry != null && battlecry.requiresTarget();
+    }
+
+    public boolean hasDeathrattle() {
+        return deathrattle != null;
     }
 
     /** @return deathrattle effect, or {@code null} if this minion has none */

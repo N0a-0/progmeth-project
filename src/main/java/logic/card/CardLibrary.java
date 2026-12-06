@@ -29,7 +29,7 @@ public final class CardLibrary {
                 "Gain 1 mana this turn only.", new GainTemporaryManaEffect(1));
     }
 
-    /** Token summoned by Grave Hound. Not part of any deck. */
+    /** Token summoned by Grave Hound and Blood Colossus. Not part of any deck. */
     public static MinionCard houndPup() {
         return new MinionCard("Hound Pup", 1, Rarity.COMMON, 1, 1);
     }
@@ -37,7 +37,9 @@ public final class CardLibrary {
     // ---------------- Minions ----------------
 
     public static MinionCard emberImp() {
-        return new MinionCard("Ember Imp", 1, Rarity.COMMON, 1, 2);
+        return new MinionCard("Ember Imp", 1, Rarity.COMMON,
+                "Battlecry: Deal 1 damage.",
+                1, 1, 0, null, new DealDamageEffect(1), null, null);
     }
 
     public static MinionCard riverScout() {
@@ -47,7 +49,7 @@ public final class CardLibrary {
     public static MinionCard boneRat() {
         return new MinionCard("Bone Rat", 1, Rarity.COMMON,
                 "Deathrattle: Deal 1 damage to the enemy hero.",
-                1, 1, 0, null, new DamageEnemyHeroEffect(1), null);
+                1, 1, 0, null, null, new DamageEnemyHeroEffect(1), null);
     }
 
     public static MinionCard ironSquire() {
@@ -56,40 +58,44 @@ public final class CardLibrary {
 
     public static MinionCard swiftRaider() {
         return new MinionCard("Swift Raider", 2, Rarity.COMMON, "Charge",
-                2, 1, 0, EnumSet.of(Keyword.CHARGE), null, null);
+                2, 1, 0, EnumSet.of(Keyword.CHARGE), null, null, null);
     }
 
     public static MinionCard graveHound() {
         return new MinionCard("Grave Hound", 2, Rarity.RARE,
                 "Deathrattle: Summon a 1/1 Hound Pup.",
-                2, 2, 0, null, new SummonMinionEffect(houndPup()), null);
+                2, 2, 0, null, null, new SummonMinionEffect(houndPup()), null);
     }
 
     public static MinionCard stoneGuardian() {
-        return new MinionCard("Stone Guardian", 3, Rarity.COMMON, 3, 4);
+        return new MinionCard("Stone Guardian", 3, Rarity.COMMON,
+                "Battlecry: Gain 3 armor.",
+                3, 3, 0, null, new GainArmorEffect(3), null, null);
     }
 
     public static MinionCard bloodWraith() {
         return new MinionCard("Blood Wraith", 2, Rarity.RARE,
                 "Blood cost 1: sacrifice 1 of your minions to play this.",
-                5, 5, 1, null, null, null);
+                5, 5, 1, null, null, null, null);
     }
 
     public static MinionCard bloodColossus() {
         return new MinionCard("Blood Colossus", 4, Rarity.EPIC,
-                "Blood cost 2: sacrifice 2 of your minions to play this.",
-                8, 8, 2, null, null, null);
+                "Sacrifice 2 minions.\n"
+                        + "Deathrattle: Summon two 1/1 Hound Pups.",
+                7, 7, 2, null, null, new SummonMinionEffect(houndPup(), 2), null);
     }
 
     public static MinionCard ancientBloodKing() {
         return new MinionCard("Ancient Blood King", 6, Rarity.LEGENDARY,
-                "Blood cost 3: sacrifice 3 of your minions to play this.",
-                10, 10, 3, null, null, null);
+                "Sacrifice 3 minions.\n"
+                        + "Battlecry: Deal 3 damage.",
+                9, 9, 3, null, new DealDamageEffect(3), null, null);
     }
 
     public static MinionCard stormLord() {
         return new MinionCard("Storm Lord", 7, Rarity.LEGENDARY, "Charge",
-                6, 6, 0, EnumSet.of(Keyword.CHARGE), null, null);
+                6, 6, 0, EnumSet.of(Keyword.CHARGE), null, null, null);
     }
 
     // ---------------- Spells ----------------

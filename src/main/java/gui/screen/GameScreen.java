@@ -43,7 +43,8 @@ import java.util.List;
  * then the whole board is redrawn from the game state.
  *
  * Controls:
- * - Click a card in hand to play it (targeted spells / blood cost minions ask for a choice).
+ * - Click a card in hand to play it (targeted spells, blood cost minions and
+ *   targeted Battlecries ask for a choice).
  * - Click your minion or armed hero, then an enemy, to attack.
  * - Right click anywhere or press Cancel to stop the current selection.
  *
@@ -58,6 +59,7 @@ public class GameScreen extends BaseScreen {
         ATTACK,          // an attacker is selected, waiting for an enemy
         SPELL_TARGET,    // a targeted spell is waiting for a target
         SACRIFICE,       // a blood cost minion is waiting for sacrifices
+        BATTLECRY_TARGET, // a minion with a targeted Battlecry is waiting for a target
         POWER_TARGET     // the hero power is waiting for a target
     }
 
@@ -268,6 +270,12 @@ public class GameScreen extends BaseScreen {
                     view.setSacrificed(sacrifices.contains(minion));
                 }
             }
+            case BATTLECRY_TARGET -> {
+                // Minions chosen as sacrifices will die first, so they are not valid targets.
+                boolean sacrificed = character instanceof Minion minion && sacrifices.contains(minion);
+                view.setSacrificed(sacrificed);
+                view.setTargetable(!sacrificed);
+            }
         }
     }
 
@@ -285,6 +293,12 @@ public class GameScreen extends BaseScreen {
             sacrifices.clear();
             mode = Mode.SACRIFICE;
             showMessage("Choose " + minion.getBloodCost() + " of your minions to sacrifice");
+        } else if (card instanceof MinionCard minion && minion.battlecryRequiresTarget()) {
+            if (!game.getCurrentPlayer().getBoard().hasSpace()) {
+                showMessage("Your board is full");
+            } else {
+                startBattlecryTarget(minion);
+            }
         } else if (card instanceof SpellCard spell && spell.requiresTarget()) {
             pendingCard = card;
             mode = Mode.SPELL_TARGET;
@@ -333,6 +347,14 @@ public class GameScreen extends BaseScreen {
                     toggleSacrifice(minion);
                 }
             }
+            case BATTLECRY_TARGET -> {
+                if (character instanceof Minion minion && sacrifices.contains(minion)) {
+                    showMessage("That minion is being sacrificed. Choose another target");
+                } else {
+                    playCard(pendingCard, new PlayContext(character, new ArrayList<>(sacrifices)));
+                    resetMode();
+                }
+            }
         }
         refresh();
     }
@@ -343,11 +365,23 @@ public class GameScreen extends BaseScreen {
         }
         MinionCard card = (MinionCard) pendingCard;
         if (sacrifices.size() == card.getBloodCost()) {
-            playCard(card, PlayContext.withSacrifices(new ArrayList<>(sacrifices)));
-            resetMode();
+            if (card.battlecryRequiresTarget()) {
+                // Keep the chosen sacrifices and ask for the Battlecry target next.
+                startBattlecryTarget(card);
+            } else {
+                playCard(card, PlayContext.withSacrifices(new ArrayList<>(sacrifices)));
+                resetMode();
+            }
         } else {
             showMessage("Sacrifices: " + sacrifices.size() + " / " + card.getBloodCost());
         }
+    }
+
+    /** Waits for the player to choose the target of a minion's Battlecry. */
+    private void startBattlecryTarget(MinionCard card) {
+        pendingCard = card;
+        mode = Mode.BATTLECRY_TARGET;
+        showMessage("Choose a target for " + card.getName() + "'s Battlecry");
     }
 
     private void onHeroPowerClicked() {

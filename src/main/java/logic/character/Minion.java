@@ -69,6 +69,10 @@ public class Minion extends GameCharacter {
         return owner;
     }
 
+    public boolean hasDeathrattle() {
+        return card.hasDeathrattle();
+    }
+
     /** @return deathrattle effect, or {@code null} if none */
     public Effect getDeathrattle() {
         return card.getDeathrattle();

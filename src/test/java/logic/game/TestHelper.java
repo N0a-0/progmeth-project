@@ -14,7 +14,7 @@ final class TestHelper {
     private TestHelper() {
     }
 
-    /** @return a player with a deck of {@code size} plain 1-mana minions */
+    /** @return a player with a deck of {@code size} 1-mana minions */
     static Player playerWithDeck(String name, int size) {
         List<Card> cards = new ArrayList<>();
         for (int i = 0; i < size; i++) {

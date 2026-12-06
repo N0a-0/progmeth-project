@@ -5,7 +5,7 @@ import logic.game.GameManager;
 import logic.game.Player;
 
 /**
- * A reusable game effect. Spells, deathrattles and end-of-turn abilities
+ * A reusable game effect. Spells, battlecries, deathrattles and end-of-turn abilities
  * all hold an Effect, so the same effect class can be shared by many cards.
  */
 public interface Effect {
