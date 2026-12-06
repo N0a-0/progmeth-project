@@ -1,5 +1,6 @@
 package logic.game;
 
+import logic.card.Keyword;
 import logic.character.Minion;
 
 import java.util.ArrayList;
@@ -56,6 +57,16 @@ public class Board {
             }
         }
         return dead;
+    }
+
+    /** @return true if a living minion with Taunt is on this board */
+    public boolean hasTaunt() {
+        for (Minion minion : minions) {
+            if (!minion.isDead() && minion.hasKeyword(Keyword.TAUNT)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void reserveSlot() {

@@ -33,10 +33,16 @@ public class MinionCard extends Card {
     private final Effect battlecry;
     private final Effect deathrattle;
     private final Effect endOfTurnEffect;
+    private final Trigger trigger;
 
+    /**
+     * @param trigger ability that reacts to an event while this minion is on the board,
+     *                or {@code null} for none
+     */
     public MinionCard(String name, int manaCost, Rarity rarity, String description,
                       int attack, int health, int bloodCost, Set<Keyword> keywords,
-                      Effect battlecry, Effect deathrattle, Effect endOfTurnEffect) {
+                      Effect battlecry, Effect deathrattle, Effect endOfTurnEffect,
+                      Trigger trigger) {
         super(name, manaCost, rarity, description);
         if (attack < 0 || health <= 0) {
             throw new IllegalArgumentException("Attack must be >= 0 and health must be > 0");
@@ -52,6 +58,15 @@ public class MinionCard extends Card {
         this.battlecry = battlecry;
         this.deathrattle = deathrattle;
         this.endOfTurnEffect = endOfTurnEffect;
+        this.trigger = trigger;
+    }
+
+    /** Constructor for a minion without a triggered ability. */
+    public MinionCard(String name, int manaCost, Rarity rarity, String description,
+                      int attack, int health, int bloodCost, Set<Keyword> keywords,
+                      Effect battlecry, Effect deathrattle, Effect endOfTurnEffect) {
+        this(name, manaCost, rarity, description, attack, health, bloodCost, keywords,
+                battlecry, deathrattle, endOfTurnEffect, null);
     }
 
     /** Convenience constructor for a plain minion without special effects. */
@@ -79,11 +94,12 @@ public class MinionCard extends Card {
             throw new InvalidActionException("Your board is full");
         }
         if (battlecryRequiresTarget()) {
-            validateBattlecryTarget(context);
+            validateBattlecryTarget(game, owner, context);
         }
     }
 
-    private void validateBattlecryTarget(PlayContext context) throws InvalidActionException {
+    private void validateBattlecryTarget(GameManager game, Player owner, PlayContext context)
+            throws InvalidActionException {
         Damageable target = context.target();
         if (target == null) {
             throw new InvalidActionException("Choose a target for the Battlecry");
@@ -94,6 +110,7 @@ public class MinionCard extends Card {
         if (target instanceof Minion minion && context.sacrifices().contains(minion)) {
             throw new InvalidActionException("You cannot target a minion you are sacrificing");
         }
+        battlecry.validateTarget(game, owner, target);
     }
 
     @Override
@@ -128,7 +145,8 @@ public class MinionCard extends Card {
     @Override
     public MinionCard copy() {
         return new MinionCard(getName(), getManaCost(), getRarity(), getDescription(),
-                attack, health, bloodCost, keywords, battlecry, deathrattle, endOfTurnEffect);
+                attack, health, bloodCost, keywords, battlecry, deathrattle, endOfTurnEffect,
+                trigger);
     }
 
     public int getAttack() {
@@ -177,5 +195,15 @@ public class MinionCard extends Card {
     /** @return end-of-turn effect, or {@code null} if this minion has none */
     public Effect getEndOfTurnEffect() {
         return endOfTurnEffect;
+    }
+
+    /** @return triggered ability, or {@code null} if this minion has none */
+    public Trigger getTrigger() {
+        return trigger;
+    }
+
+    /** @return the trigger's effect if it reacts to {@code type}, otherwise {@code null} */
+    public Effect getTriggerEffect(TriggerType type) {
+        return (trigger != null && trigger.type() == type) ? trigger.effect() : null;
     }
 }

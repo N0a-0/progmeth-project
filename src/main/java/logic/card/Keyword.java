@@ -6,5 +6,7 @@ package logic.card;
  */
 public enum Keyword {
     /** The minion can attack on the turn it is summoned. */
-    CHARGE
+    CHARGE,
+    /** Enemies must attack this minion (or another Taunt minion) first. Spells ignore it. */
+    TAUNT
 }

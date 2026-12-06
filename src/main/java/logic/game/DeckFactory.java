@@ -63,38 +63,57 @@ public final class DeckFactory {
                 .build();
     }
 
-    /** Many 1-2 mana minions and Deathrattles (Grave Hound leaves a pup to sacrifice). */
-    public static List<Card> squealerSacrificeSwarm() {
+    /**
+     * Rat King: fill the board with Rats and Deathrattle bodies, grow Grave Feaster
+     * from deaths, then trade the board for blood-cost giants.
+     * 6 blood-cost minions need 11 sacrifices; the cheap cards alone make 16 bodies
+     * (plus Rat King's Rats and the hero power), so fodder rarely runs out.
+     * Stone Guardians give some armor, because the deck has no healing. Average cost 2.55.
+     */
+    public static List<Card> squealerRatKing() {
         return new CardList()
+                // Fodder
+                .add(CardLibrary::plagueRat, 2)
                 .add(CardLibrary::emberImp, 2)
-                .add(CardLibrary::riverScout, 2)
-                .add(CardLibrary::boneRat, 2)
-                .add(CardLibrary::swiftRaider, 2)
-                .add(CardLibrary::ironSquire, 2)
                 .add(CardLibrary::graveHound, 2)
+                .add(CardLibrary::ratNest, 1)
+                .add(CardLibrary::ironSquire, 2)
+                .add(CardLibrary::stoneGuardian, 2)
+                // Payoff and card draw
+                .add(CardLibrary::graveFeaster, 2)
+                .add(CardLibrary::bloodRitual, 1)
+                // Blood-cost giants
                 .add(CardLibrary::bloodWraith, 2)
                 .add(CardLibrary::bloodColossus, 2)
+                .add(CardLibrary::ratKing, 1)
                 .add(CardLibrary::ancientBloodKing, 1)
-                .add(CardLibrary::arcaneInsight, 2)
-                .add(CardLibrary::healingLight, 1)
                 .build();
     }
 
     // ---------------- Iron Knight ----------------
 
-    public static List<Card> knightShieldWall() {
+    /**
+     * Fortress: Taunt walls, healing and armor stop early attacks; Shield Slam turns
+     * stored armor into removal; Iron Colossus anchors the late game.
+     * Only 1 draw card, because running out of cards loses the game. Average cost 2.3.
+     */
+    public static List<Card> knightFortress() {
         return new CardList()
+                // Minions
                 .add(CardLibrary::emberImp, 2)
-                .add(CardLibrary::riverScout, 2)
                 .add(CardLibrary::ironSquire, 2)
                 .add(CardLibrary::graveHound, 2)
+                .add(CardLibrary::bulwarkSentinel, 2)
                 .add(CardLibrary::stoneGuardian, 2)
-                .add(CardLibrary::bloodWraith, 2)
-                .add(CardLibrary::stormLord, 1)
-                .add(CardLibrary::stoneSkin, 2)
+                .add(CardLibrary::ironColossus, 1)
+                // Spells
+                .add(CardLibrary::stoneSkin, 1)
                 .add(CardLibrary::healingLight, 2)
+                .add(CardLibrary::shieldSlam, 2)
+                .add(CardLibrary::fireBolt, 2)
                 .add(CardLibrary::arcaneInsight, 1)
-                .add(CardLibrary::rustyBlade, 2)
+                // Weapon
+                .add(CardLibrary::towerShield, 1)
                 .build();
     }
 
@@ -116,19 +135,26 @@ public final class DeckFactory {
 
     // ---------------- Flame Mage ----------------
 
-    public static List<Card> mageFireStorm() {
+    /**
+     * Spell combo: survive with cheap spells and armor, gather spells with
+     * Cinder Scholar and Kindle, then cast several spells in one turn and
+     * finish with Combustion. 9 minions + 11 spells, average cost 2.25.
+     */
+    public static List<Card> mageCombustion() {
         return new CardList()
+                // Minions
                 .add(CardLibrary::emberImp, 2)
-                .add(CardLibrary::riverScout, 2)
-                .add(CardLibrary::boneRat, 2)
-                .add(CardLibrary::ironSquire, 2)
-                .add(CardLibrary::graveHound, 2)
+                .add(CardLibrary::sparkAdept, 2)
+                .add(CardLibrary::cinderScholar, 2)
                 .add(CardLibrary::stoneGuardian, 2)
-                .add(CardLibrary::stormLord, 1)
+                .add(CardLibrary::archmageOfEmbers, 1)
+                // Spells
+                .add(CardLibrary::kindle, 2)
+                .add(CardLibrary::stoneSkin, 2)
                 .add(CardLibrary::fireBolt, 2)
-                .add(CardLibrary::arcaneInsight, 2)
-                .add(CardLibrary::healingLight, 2)
-                .add(CardLibrary::stoneSkin, 1)
+                .add(CardLibrary::flameWave, 2)
+                .add(CardLibrary::arcaneInsight, 1)
+                .add(CardLibrary::combustion, 2)
                 .build();
     }
 
@@ -150,19 +176,27 @@ public final class DeckFactory {
 
     // ---------------- Shadow Hunter ----------------
 
-    public static List<Card> hunterRush() {
+    /**
+     * Shadow Rush: cheap Charge minions and weapons hit the enemy hero from turn 1,
+     * Shadow Shot adds 2 damage a turn, Piercing Shot clears Taunt blockers.
+     * Average cost 2.1 and no card draw: strong early, runs out of cards late.
+     */
+    public static List<Card> hunterShadowRush() {
         return new CardList()
+                // Minions
                 .add(CardLibrary::emberImp, 2)
-                .add(CardLibrary::riverScout, 2)
+                .add(CardLibrary::ironSquire, 2)
                 .add(CardLibrary::boneRat, 2)
                 .add(CardLibrary::swiftRaider, 2)
-                .add(CardLibrary::ironSquire, 2)
+                .add(CardLibrary::packWolf, 2)
                 .add(CardLibrary::graveHound, 2)
-                .add(CardLibrary::bloodWraith, 2)
-                .add(CardLibrary::stormLord, 1)
+                .add(CardLibrary::shadowblade, 1)
+                // Spells
+                .add(CardLibrary::piercingShot, 2)
                 .add(CardLibrary::fireBolt, 2)
-                .add(CardLibrary::arcaneInsight, 1)
-                .add(CardLibrary::rustyBlade, 2)
+                // Weapons
+                .add(CardLibrary::huntingBow, 2)
+                .add(CardLibrary::rustyBlade, 1)
                 .build();
     }
 

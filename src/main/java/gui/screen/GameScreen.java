@@ -266,7 +266,8 @@ public class GameScreen extends BaseScreen {
             case IDLE -> view.setReady(mine && character.canAttack());
             case ATTACK -> {
                 view.setSelected(character == selectedAttacker);
-                view.setTargetable(!mine);
+                // Minions hidden behind a Taunt minion cannot be attacked.
+                view.setTargetable(!mine && !game.isBlockedByTaunt(character));
             }
             case SPELL_TARGET, POWER_TARGET -> view.setTargetable(true);
             case SACRIFICE -> {

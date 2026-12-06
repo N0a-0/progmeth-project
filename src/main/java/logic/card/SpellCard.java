@@ -30,12 +30,15 @@ public class SpellCard extends Card {
             if (context.target().isDead()) {
                 throw new InvalidActionException("The target is already dead");
             }
+            effect.validateTarget(game, owner, context.target());
         }
     }
 
     @Override
     public void play(GameManager game, Player owner, PlayContext context) {
         effect.apply(game, owner, context.target());
+        // Counted after the effect, so a spell never counts itself (see Combustion).
+        game.onSpellCast(owner);
     }
 
     @Override

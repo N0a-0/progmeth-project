@@ -274,6 +274,12 @@
     -fx-font-size: 9px;
 }
 
+/* Taunt minion: thick silver border, like a shield */
+.minion.taunt {
+    -fx-border-color: #e6e6e6;
+    -fx-border-width: 3;
+}
+
 /* Dark layer over the picture while the minion has summoning sickness */
 .minion-sleep {
     -fx-background-color: rgba(0, 0, 0, 0.45);

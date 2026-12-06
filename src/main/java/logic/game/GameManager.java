@@ -2,7 +2,9 @@ package logic.game;
 
 import logic.card.Card;
 import logic.card.CardLibrary;
+import logic.card.Keyword;
 import logic.card.PlayContext;
+import logic.card.TriggerType;
 import logic.character.Damageable;
 import logic.character.GameCharacter;
 import logic.character.HeroPower;
@@ -105,6 +107,7 @@ public class GameManager {
         turnNumber++;
         current.getMana().gainCrystal();
         current.getMana().refill();
+        current.resetTurnCounters();
         current.getHero().resetForNewTurn();
         for (Minion minion : current.getBoard().getMinions()) {
             minion.resetForNewTurn();
@@ -175,15 +178,23 @@ public class GameManager {
         if (!opponent.owns(defender)) {
             throw new InvalidActionException("You can only attack enemy characters");
         }
+        if (isBlockedByTaunt(defender)) {
+            throw new InvalidActionException("A minion with Taunt is in the way");
+        }
         if (!attacker.canAttack()) {
             throw new InvalidActionException(attacker.getName() + " cannot attack now");
         }
 
+        // Read before attacking: the weapon may break during the attack.
+        Effect afterAttack = attacker.getAfterAttackEffect();
         int attackerDamage = attacker.getAttack();
         int defenderDamage = (defender instanceof Minion) ? defender.getAttack() : 0;
         defender.takeDamage(attackerDamage);
         attacker.takeDamage(defenderDamage);
         attacker.onAttackPerformed();
+        if (afterAttack != null && !current.hasLost()) {
+            afterAttack.apply(this, current, null);
+        }
 
         processDeaths();
         checkGameOver();
@@ -225,6 +236,43 @@ public class GameManager {
     // ------------------------------------------------------------------
 
     /**
+     * Called by a spell after its effect resolves: counts the spell and triggers
+     * "after you cast a spell" effects of the caster's living minions.
+     */
+    public void onSpellCast(Player caster) {
+        caster.recordSpellCast();
+        fireTriggers(caster, TriggerType.AFTER_FRIENDLY_SPELL);
+    }
+
+    /** Applies the matching triggered abilities of the owner's living minions. */
+    private void fireTriggers(Player owner, TriggerType type) {
+        // Copy the list because effects may change the board.
+        for (Minion minion : new ArrayList<>(owner.getBoard().getMinions())) {
+            Effect effect = minion.getTriggerEffect(type);
+            if (effect != null && !minion.isDead()) {
+                effect.apply(this, owner, minion);
+            }
+        }
+    }
+
+    /**
+     * Taunt rule: while a side has a living Taunt minion, attacks against that side
+     * must target a Taunt minion. Spells and hero powers are not affected.
+     *
+     * @return true if {@code defender} cannot be attacked because of Taunt
+     */
+    public boolean isBlockedByTaunt(GameCharacter defender) {
+        for (Player owner : players) {
+            if (owner.owns(defender)) {
+                boolean defenderHasTaunt = defender instanceof Minion minion
+                        && minion.hasKeyword(Keyword.TAUNT);
+                return !defenderHasTaunt && owner.getBoard().hasTaunt();
+            }
+        }
+        return false;
+    }
+
+    /**
      * Removes dead minions from both boards and resolves their deathrattles.
      * Repeats until nothing else dies (a deathrattle may kill more minions).
      */
@@ -239,6 +287,7 @@ public class GameManager {
                     if (deathrattle != null) {
                         deathrattle.apply(this, dead.getOwner(), null);
                     }
+                    fireTriggers(dead.getOwner(), TriggerType.FRIENDLY_MINION_DIES);
                 }
             }
         }

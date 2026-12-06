@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.function.Predicate;
 
 /**
  * A player's deck. The top of the deck is the end of the internal list.
@@ -49,6 +50,20 @@ public class Deck {
             return null;
         }
         return cards.removeLast();
+    }
+
+    /**
+     * Removes and returns the card closest to the top that matches the condition.
+     *
+     * @return the matching card, or {@code null} if no card matches
+     */
+    public Card drawFirst(Predicate<Card> condition) {
+        for (int i = cards.size() - 1; i >= 0; i--) {
+            if (condition.test(cards.get(i))) {
+                return cards.remove(i);
+            }
+        }
+        return null;
     }
 
     public void shuffle(Random random) {

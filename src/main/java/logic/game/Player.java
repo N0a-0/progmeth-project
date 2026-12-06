@@ -1,5 +1,7 @@
 package logic.game;
 
+import logic.card.Card;
+import logic.card.SpellCard;
 import logic.character.GameCharacter;
 import logic.character.Hero;
 import logic.character.Minion;
@@ -16,6 +18,8 @@ public class Player {
     private final Board board = new Board();
     private final Mana mana = new Mana();
     private boolean lost;
+    /** Number of spells this player has cast during the current turn. */
+    private int spellsCastThisTurn;
 
     public Player(String name, Hero hero, Deck deck) {
         this.name = name;
@@ -33,6 +37,35 @@ public class Player {
             return DrawResult.FATIGUE;
         }
         return hand.add(deck.draw()) ? DrawResult.DRAWN : DrawResult.BURNED;
+    }
+
+    /**
+     * Draws the top-most spell card from the deck (other cards stay in place).
+     * Nothing happens if the deck has no spell; this never causes fatigue.
+     *
+     * @return the result, or {@code null} if the deck has no spell
+     */
+    public DrawResult drawSpell() {
+        Card spell = deck.drawFirst(card -> card instanceof SpellCard);
+        if (spell == null) {
+            return null;
+        }
+        return hand.add(spell) ? DrawResult.DRAWN : DrawResult.BURNED;
+    }
+
+    /** Called by the game each time this player casts a spell. */
+    public void recordSpellCast() {
+        spellsCastThisTurn++;
+    }
+
+    /** Resets per-turn counters at the start of this player's turn. */
+    public void resetTurnCounters() {
+        spellsCastThisTurn = 0;
+    }
+
+    /** @return number of spells this player has cast during the current turn */
+    public int getSpellsCastThisTurn() {
+        return spellsCastThisTurn;
     }
 
     /** @return true if the character is this player's hero or one of their minions */

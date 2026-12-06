@@ -102,8 +102,15 @@ public class MinionView extends CharacterView<Minion> {
         if (minion.hasDeathrattle()) {
             words.add("Deathrattle");
         }
+        if (minion.hasKeyword(Keyword.TAUNT)) {
+            words.add("Taunt");
+        }
+        if (minion.getTrigger() != null) {
+            words.add(minion.getTrigger().type().getLabel());
+        }
         keywords.setText(String.join(" · ", words));
 
         setStyleFlag("damaged", minion.getHealth() < minion.getMaxHealth());
+        setStyleFlag("taunt", minion.hasKeyword(Keyword.TAUNT));
     }
 }

@@ -2,6 +2,8 @@ package logic.character;
 
 import logic.card.Keyword;
 import logic.card.MinionCard;
+import logic.card.Trigger;
+import logic.card.TriggerType;
 import logic.effect.Effect;
 import logic.game.Player;
 
@@ -14,7 +16,7 @@ public class Minion extends GameCharacter {
 
     private final MinionCard card;
     private final Player owner;
-    private final int attack;
+    private int attack;
     private boolean summoningSick;
     private boolean destroyed;
 
@@ -41,6 +43,13 @@ public class Minion extends GameCharacter {
     public void resetForNewTurn() {
         super.resetForNewTurn();
         summoningSick = false;
+    }
+
+    /** Permanently raises this minion's attack (e.g. Spark Adept). */
+    public void gainAttack(int amount) {
+        if (amount > 0) {
+            attack += amount;
+        }
     }
 
     /** Destroys this minion directly (e.g. when it is sacrificed). */
@@ -76,6 +85,16 @@ public class Minion extends GameCharacter {
     /** @return deathrattle effect, or {@code null} if none */
     public Effect getDeathrattle() {
         return card.getDeathrattle();
+    }
+
+    /** @return triggered ability, or {@code null} if none */
+    public Trigger getTrigger() {
+        return card.getTrigger();
+    }
+
+    /** @return the effect to apply when {@code type} happens, or {@code null} */
+    public Effect getTriggerEffect(TriggerType type) {
+        return card.getTriggerEffect(type);
     }
 
     /** @return end-of-turn effect, or {@code null} if none */

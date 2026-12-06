@@ -1,5 +1,7 @@
 package logic.character;
 
+import logic.effect.Effect;
+
 /**
  * Common base of heroes and minions: both have health, can be damaged,
  * and can attack once per turn.
@@ -40,6 +42,14 @@ public abstract class GameCharacter implements Damageable, Attacker {
     @Override
     public void onAttackPerformed() {
         attacksThisTurn++;
+    }
+
+    /**
+     * @return effect applied after this character attacks (e.g. from a weapon),
+     *         or {@code null}. Characters have none by default.
+     */
+    public Effect getAfterAttackEffect() {
+        return null;
     }
 
     /** Resets per-turn state at the start of the owner's turn. */

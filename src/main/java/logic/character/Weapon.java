@@ -1,5 +1,7 @@
 package logic.character;
 
+import logic.effect.Effect;
+
 /**
  * A weapon equipped by a hero. Loses 1 durability each time the hero attacks
  * and breaks when durability reaches 0.
@@ -9,14 +11,25 @@ public class Weapon {
     private final String name;
     private final int attack;
     private int durability;
+    private final Effect afterAttackEffect;
 
-    public Weapon(String name, int attack, int durability) {
+    /**
+     * @param afterAttackEffect effect applied each time the hero attacks with this weapon,
+     *                          or {@code null} for none
+     */
+    public Weapon(String name, int attack, int durability, Effect afterAttackEffect) {
         if (attack <= 0 || durability <= 0) {
             throw new IllegalArgumentException("Weapon attack and durability must be > 0");
         }
         this.name = name;
         this.attack = attack;
         this.durability = durability;
+        this.afterAttackEffect = afterAttackEffect;
+    }
+
+    /** A plain weapon without a special effect. */
+    public Weapon(String name, int attack, int durability) {
+        this(name, attack, durability, null);
     }
 
     /** Reduces durability by 1 (called after the hero attacks). */
@@ -40,5 +53,10 @@ public class Weapon {
 
     public int getDurability() {
         return durability;
+    }
+
+    /** @return effect applied after the hero attacks, or {@code null} */
+    public Effect getAfterAttackEffect() {
+        return afterAttackEffect;
     }
 }

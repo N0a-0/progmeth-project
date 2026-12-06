@@ -1,5 +1,7 @@
 package logic.character;
 
+import logic.effect.Effect;
+
 /**
  * The player's hero. Has 20 health, armor that absorbs damage first,
  * an optional weapon and an optional hero power.
@@ -56,6 +58,12 @@ public class Hero extends GameCharacter {
         }
     }
 
+    /** The equipped weapon decides what happens after the hero attacks. */
+    @Override
+    public Effect getAfterAttackEffect() {
+        return (weapon == null) ? null : weapon.getAfterAttackEffect();
+    }
+
     @Override
     public void resetForNewTurn() {
         super.resetForNewTurn();
@@ -68,6 +76,17 @@ public class Hero extends GameCharacter {
         if (amount > 0) {
             armor += amount;
         }
+    }
+
+    /**
+     * Removes all armor (used by Shield Slam).
+     *
+     * @return the amount of armor that was removed
+     */
+    public int removeAllArmor() {
+        int removed = armor;
+        armor = 0;
+        return removed;
     }
 
     /** Equips a new weapon, replacing the current one. */
