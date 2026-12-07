@@ -1,14 +1,17 @@
 package logic.game;
 
 import logic.card.CardLibrary;
-import logic.character.ArmorUpPower;
-import logic.character.CallRatPower;
-import logic.character.FireSparkPower;
+import logic.card.MinionCard;
+import logic.character.BloodBulwarkPower;
+import logic.character.BloodFlamePower;
+import logic.character.DarkPactPower;
 import logic.character.HeroPower;
 import logic.character.Minion;
-import logic.character.ShadowShotPower;
+import logic.character.RatOfferingPower;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -16,6 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Tests for the Blood Offering hero powers of the four heroes. */
 class HeroPowerTest {
 
     private Player first;
@@ -30,131 +34,158 @@ class HeroPowerTest {
         TestHelper.giveMana(first, 10);
     }
 
-    private Minion placeMinion(Player owner) {
-        Minion minion = CardLibrary.ironSquire().createMinion(owner); // 2/3
+    private Minion place(Player owner, MinionCard card) {
+        Minion minion = card.createMinion(owner);
         owner.getBoard().add(minion);
         return minion;
     }
 
-    // ---------------- Iron Knight ----------------
-
-    @Test
-    void armorUpGivesTwoArmor() throws InvalidActionException {
-        first.getHero().setHeroPower(new ArmorUpPower());
-        int manaBefore = first.getMana().getAvailable();
-
-        game.useHeroPower(null);
-
-        assertEquals(2, first.getHero().getArmor());
-        assertEquals(manaBefore - 2, first.getMana().getAvailable());
-    }
-
-    // ---------------- Flame Mage ----------------
-
-    @Test
-    void fireSparkDealsOneDamageToChosenMinion() throws InvalidActionException {
-        first.getHero().setHeroPower(new FireSparkPower());
-        Minion enemy = placeMinion(second);
-
-        game.useHeroPower(enemy);
-
-        assertEquals(enemy.getMaxHealth() - 1, enemy.getHealth());
-    }
-
-    @Test
-    void fireSparkCanTargetAnyHero() throws InvalidActionException {
-        first.getHero().setHeroPower(new FireSparkPower());
-
-        game.useHeroPower(second.getHero());
-
-        assertEquals(second.getHero().getMaxHealth() - 1, second.getHero().getHealth());
-        assertEquals(first.getHero().getMaxHealth(), first.getHero().getHealth());
-    }
-
-    @Test
-    void fireSparkNeedsATargetAndCostsNothingWithout() {
-        first.getHero().setHeroPower(new FireSparkPower());
-        int manaBefore = first.getMana().getAvailable();
-
-        assertTrue(first.getHero().getHeroPower().requiresTarget());
-        assertThrows(InvalidActionException.class, () -> game.useHeroPower(null));
-
-        assertEquals(manaBefore, first.getMana().getAvailable());
-        assertFalse(first.getHero().getHeroPower().isUsedThisTurn());
-    }
-
-    // ---------------- Squealer ----------------
-
-    @Test
-    void callRatSummonsOneOneRat() throws InvalidActionException {
-        first.getHero().setHeroPower(new CallRatPower());
-
-        game.useHeroPower(null);
-
-        assertEquals(1, first.getBoard().size());
-        Minion rat = first.getBoard().getMinions().get(0);
-        assertEquals("Rat", rat.getName());
-        assertEquals(1, rat.getAttack());
-        assertEquals(1, rat.getHealth());
-    }
-
-    @Test
-    void callRatIsRefusedWhenBoardIsFullAndCostsNothing() {
-        first.getHero().setHeroPower(new CallRatPower());
-        for (int i = 0; i < Board.MAX_SIZE; i++) {
-            placeMinion(first);
-        }
-        int manaBefore = first.getMana().getAvailable();
-
-        assertThrows(InvalidActionException.class, () -> game.useHeroPower(null));
-
-        assertEquals(manaBefore, first.getMana().getAvailable());
-        assertEquals(Board.MAX_SIZE, first.getBoard().size());
-        assertFalse(first.getHero().getHeroPower().isUsedThisTurn());
-    }
-
-    // ---------------- Shadow Hunter ----------------
-
-    @Test
-    void shadowShotDamagesOnlyTheEnemyHero() throws InvalidActionException {
-        first.getHero().setHeroPower(new ShadowShotPower());
-        placeMinion(second);
-
-        game.useHeroPower(null);
-
-        assertEquals(second.getHero().getMaxHealth() - 2, second.getHero().getHealth());
-        assertEquals(first.getHero().getMaxHealth(), first.getHero().getHealth());
-        assertEquals(3, second.getBoard().getMinions().get(0).getHealth());
-    }
-
-    @Test
-    void shadowShotIsAbsorbedByEnemyArmorFirst() throws InvalidActionException {
-        first.getHero().setHeroPower(new ShadowShotPower());
-        second.getHero().gainArmor(1);
-
-        game.useHeroPower(null);
-
-        assertEquals(0, second.getHero().getArmor());
-        assertEquals(second.getHero().getMaxHealth() - 1, second.getHero().getHealth());
+    private Minion placeSquire(Player owner) {
+        return place(owner, CardLibrary.ironSquire()); // 2/3
     }
 
     // ---------------- Shared rules ----------------
 
     @Test
-    void heroPowerCanBeUsedOnlyOncePerTurn() throws InvalidActionException {
-        first.getHero().setHeroPower(new ArmorUpPower());
-        game.useHeroPower(null);
+    void offeringIsSacrificedAndManaIsSpent() throws InvalidActionException {
+        first.getHero().setHeroPower(new BloodBulwarkPower());
+        Minion squire = placeSquire(first);
+        int manaBefore = first.getMana().getAvailable();
 
-        assertThrows(InvalidActionException.class, () -> game.useHeroPower(null));
-        assertEquals(2, first.getHero().getArmor());
+        game.useHeroPower(squire, null);
+
+        assertFalse(first.getBoard().contains(squire));
+        assertEquals(manaBefore - 1, first.getMana().getAvailable());
+        assertTrue(first.getHero().getHeroPower().isUsedThisTurn());
     }
 
     @Test
+    void powerNeedsAFriendlyMinionAndCostsNothingWithout() {
+        first.getHero().setHeroPower(new BloodBulwarkPower());
+        Minion enemy = placeSquire(second);
+        int manaBefore = first.getMana().getAvailable();
+
+        assertThrows(InvalidActionException.class, () -> game.useHeroPower(null, null));
+        assertThrows(InvalidActionException.class, () -> game.useHeroPower(enemy, null));
+
+        assertTrue(second.getBoard().contains(enemy));
+        assertEquals(manaBefore, first.getMana().getAvailable());
+        assertFalse(first.getHero().getHeroPower().isUsedThisTurn());
+    }
+
+    @Test
+    void heroPowerCanBeUsedOnlyOncePerTurn() throws InvalidActionException {
+        first.getHero().setHeroPower(new BloodBulwarkPower());
+        Minion a = placeSquire(first);
+        Minion b = placeSquire(first);
+
+        game.useHeroPower(a, null);
+
+        assertThrows(InvalidActionException.class, () -> game.useHeroPower(b, null));
+        assertTrue(first.getBoard().contains(b));
+        assertEquals(3, first.getHero().getArmor());
+    }
+
+    @Test
+    void offeringTriggersItsDeathrattle() throws InvalidActionException {
+        first.getHero().setHeroPower(new BloodBulwarkPower());
+        Minion colossus = place(first, CardLibrary.bloodColossus()); // Deathrattle: 2 Hound Pups
+
+        game.useHeroPower(colossus, null);
+
+        List<String> names = first.getBoard().getMinions().stream().map(Minion::getName).toList();
+        assertEquals(List.of("Hound Pup", "Hound Pup"), names);
+    }
+
+    // ---------------- Iron Knight ----------------
+
+    @Test
+    void bloodBulwarkGivesArmorEqualToCurrentHealth() throws InvalidActionException {
+        first.getHero().setHeroPower(new BloodBulwarkPower());
+        Minion squire = placeSquire(first);
+        squire.takeDamage(1); // 2/2 now
+
+        game.useHeroPower(squire, null);
+
+        assertEquals(2, first.getHero().getArmor());
+    }
+
+    // ---------------- Flame Mage ----------------
+
+    @Test
+    void bloodFlameDealsDamageEqualToAttack() throws InvalidActionException {
+        first.getHero().setHeroPower(new BloodFlamePower());
+        Minion squire = placeSquire(first); // attack 2
+
+        game.useHeroPower(squire, second.getHero());
+
+        assertEquals(second.getHero().getMaxHealth() - 2, second.getHero().getHealth());
+    }
+
+    @Test
+    void bloodFlameNeedsATargetOtherThanTheOffering() {
+        first.getHero().setHeroPower(new BloodFlamePower());
+        Minion squire = placeSquire(first);
+        int manaBefore = first.getMana().getAvailable();
+
+        assertTrue(first.getHero().getHeroPower().requiresTarget());
+        assertThrows(InvalidActionException.class, () -> game.useHeroPower(squire, null));
+        assertThrows(InvalidActionException.class, () -> game.useHeroPower(squire, squire));
+
+        assertTrue(first.getBoard().contains(squire));
+        assertEquals(manaBefore, first.getMana().getAvailable());
+    }
+
+    // ---------------- Squealer ----------------
+
+    @Test
+    void ratOfferingSummonsRatAndDrawsCard() throws InvalidActionException {
+        first.getHero().setHeroPower(new RatOfferingPower());
+        Minion squire = placeSquire(first);
+        int handBefore = first.getHand().size();
+
+        game.useHeroPower(squire, null);
+
+        assertEquals(1, first.getBoard().size());
+        assertEquals("Rat", first.getBoard().getMinions().get(0).getName());
+        assertEquals(handBefore + 1, first.getHand().size());
+    }
+
+    @Test
+    void ratOfferingWorksOnFullBoardBecauseTheOfferingFreesASlot() throws InvalidActionException {
+        first.getHero().setHeroPower(new RatOfferingPower());
+        Minion offering = placeSquire(first);
+        for (int i = 1; i < Board.MAX_SIZE; i++) {
+            placeSquire(first);
+        }
+
+        game.useHeroPower(offering, null);
+
+        assertEquals(Board.MAX_SIZE, first.getBoard().size());
+        assertEquals("Rat", first.getBoard().getMinions().get(Board.MAX_SIZE - 1).getName());
+    }
+
+    // ---------------- Shadow Hunter ----------------
+
+    @Test
+    void darkPactIsFreeAndGivesOneManaThisTurn() throws InvalidActionException {
+        first.getHero().setHeroPower(new DarkPactPower());
+        Minion squire = placeSquire(first);
+        int manaBefore = first.getMana().getAvailable();
+
+        game.useHeroPower(squire, null);
+
+        assertEquals(manaBefore + 1, first.getMana().getAvailable());
+    }
+
+    // ---------------- Roster ----------------
+
+    @Test
     void rosterGivesEachHeroItsOwnPower() {
-        assertInstanceOf(ArmorUpPower.class, powerOf("Iron Knight"));
-        assertInstanceOf(FireSparkPower.class, powerOf("Flame Mage"));
-        assertInstanceOf(CallRatPower.class, powerOf("Squealer"));
-        assertInstanceOf(ShadowShotPower.class, powerOf("Shadow Hunter"));
+        assertInstanceOf(BloodBulwarkPower.class, powerOf("Iron Knight"));
+        assertInstanceOf(BloodFlamePower.class, powerOf("Flame Mage"));
+        assertInstanceOf(RatOfferingPower.class, powerOf("Squealer"));
+        assertInstanceOf(DarkPactPower.class, powerOf("Shadow Hunter"));
     }
 
     @Test

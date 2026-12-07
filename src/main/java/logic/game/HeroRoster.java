@@ -1,15 +1,15 @@
 package logic.game;
 
-import logic.character.ArmorUpPower;
-import logic.character.CallRatPower;
-import logic.character.FireSparkPower;
-import logic.character.ShadowShotPower;
+import logic.character.BloodBulwarkPower;
+import logic.character.BloodFlamePower;
+import logic.character.DarkPactPower;
+import logic.character.RatOfferingPower;
 
 import java.util.List;
 
 /**
  * All heroes that can be chosen, each with 2 pre-made decks.
- * Each hero has its own hero power (a subclass of HeroPower);
+ * Each hero has its own Blood Offering hero power (a subclass of HeroPower);
  * to change one, replace the power's constructor reference below.
  */
 public final class HeroRoster {
@@ -18,7 +18,7 @@ public final class HeroRoster {
             new HeroDefinition("Iron Knight",
                     "A sturdy defender who outlasts the enemy.",
                     "/images/heroes/iron_knight.jpg",
-                    ArmorUpPower::new,
+                    BloodBulwarkPower::new,
                     List.of(
                             new DeckDefinition("Fortress",
                                     "Taunt walls and armor. Shield Slam turns armor into removal.",
@@ -30,7 +30,7 @@ public final class HeroRoster {
             new HeroDefinition("Flame Mage",
                     "A spellcaster who burns the board.",
                     "/images/heroes/flame_mage.jpg",
-                    FireSparkPower::new,
+                    BloodFlamePower::new,
                     List.of(
                             new DeckDefinition("Combustion",
                                     "Spell combo: chain cheap spells in one turn, then finish with Combustion.",
@@ -42,7 +42,7 @@ public final class HeroRoster {
             new HeroDefinition("Squealer",
                     "Floods the board with minions, then sacrifices them for monsters.",
                     "/images/heroes/squealer.png",
-                    CallRatPower::new,
+                    RatOfferingPower::new,
                     List.of(
                             new DeckDefinition("Blood Feast",
                                     "Almost all minions. Fill the board, then trade it for blood-cost giants.",
@@ -54,10 +54,10 @@ public final class HeroRoster {
             new HeroDefinition("Shadow Hunter",
                     "A fast attacker who hits the enemy hero early.",
                     "/images/heroes/shadow_hunter.jpg",
-                    ShadowShotPower::new,
+                    DarkPactPower::new,
                     List.of(
                             new DeckDefinition("Shadow Rush",
-                                    "Charge minions, weapons and Shadow Shot. Win before turn 7.",
+                                    "Charge minions and weapons. Dark Pact turns spent minions into mana. Win before turn 7.",
                                     DeckFactory::hunterShadowRush),
                             new DeckDefinition("Beast Pack",
                                     "Minions with Deathrattle that keep the board full.",

@@ -200,8 +200,14 @@ public class GameManager {
         checkGameOver();
     }
 
-    /** Uses the current player's hero power. */
-    public void useHeroPower(Damageable target) throws InvalidActionException {
+    /**
+     * Uses the current player's hero power (a Blood Offering).
+     *
+     * @param offering one of the current player's minions, sacrificed to pay for the power
+     * @param target   the chosen target, or {@code null} if the power needs none
+     * @throws InvalidActionException if the power cannot be used with these choices
+     */
+    public void useHeroPower(Minion offering, Damageable target) throws InvalidActionException {
         requirePlaying();
         Player current = getCurrentPlayer();
         HeroPower power = current.getHero().getHeroPower();
@@ -214,12 +220,9 @@ public class GameManager {
         if (!current.getMana().canAfford(power.getManaCost())) {
             throw new InvalidActionException("Not enough mana");
         }
-        if (power.requiresTarget() && (target == null || target.isDead())) {
-            throw new InvalidActionException("Choose a valid target");
-        }
-        power.validate(this, current);
+        power.validate(this, current, offering, target);
         current.getMana().spend(power.getManaCost());
-        power.use(this, current, target);
+        power.use(this, current, offering, target);
         processDeaths();
         checkGameOver();
     }

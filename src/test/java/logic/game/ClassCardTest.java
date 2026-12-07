@@ -6,7 +6,7 @@ import logic.card.MinionCard;
 import logic.card.PlayContext;
 import logic.character.Hero;
 import logic.character.Minion;
-import logic.character.ShadowShotPower;
+import logic.character.DarkPactPower;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -140,19 +140,25 @@ class ClassCardTest {
 
     @Test
     void shadowbladeLetsHeroPowerBeUsedAgain() throws InvalidActionException {
-        Player hunter = new Player("Hunter", new Hero("Hunter", new ShadowShotPower()),
+        Player hunter = new Player("Hunter", new Hero("Hunter", new DarkPactPower()),
                 TestHelper.playerWithDeck("tmp", 30).getDeck());
         Player enemy = TestHelper.playerWithDeck("Enemy", 30);
         GameManager hunterGame = TestHelper.startedGame(hunter, enemy);
         TestHelper.giveMana(hunter, 15);
+        Minion offeringA = placeAwakeMinion(hunter, CardLibrary.riverScout());
+        Minion offeringB = placeAwakeMinion(hunter, CardLibrary.riverScout());
+        int manaBefore = hunter.getMana().getAvailable();
 
-        hunterGame.useHeroPower(null);
-        assertThrows(InvalidActionException.class, () -> hunterGame.useHeroPower(null));
+        hunterGame.useHeroPower(offeringA, null);
+        assertThrows(InvalidActionException.class, () -> hunterGame.useHeroPower(offeringB, null));
 
         Card blade = addToHand(hunter, CardLibrary.shadowblade());
         hunterGame.playCard(blade, PlayContext.none());
-        hunterGame.useHeroPower(null);
-        assertEquals(20 - 2 - 2, enemy.getHero().getHealth());
+        hunterGame.useHeroPower(offeringB, null);
+        // +1 (Dark Pact) - 4 (Shadowblade) + 1 (Dark Pact again)
+        assertEquals(manaBefore + 1 - 4 + 1, hunter.getMana().getAvailable());
+        assertEquals(List.of("Shadowblade"),
+                hunter.getBoard().getMinions().stream().map(Minion::getName).toList());
     }
 
     // ---------------- Squealer ----------------

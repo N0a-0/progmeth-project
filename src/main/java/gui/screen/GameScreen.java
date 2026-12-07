@@ -28,7 +28,6 @@ import logic.card.Card;
 import logic.card.MinionCard;
 import logic.card.PlayContext;
 import logic.card.SpellCard;
-import logic.character.Damageable;
 import logic.character.GameCharacter;
 import logic.character.HeroPower;
 import logic.character.Minion;
@@ -49,6 +48,8 @@ import java.util.List;
  * - Click a card in hand to play it (targeted spells, blood cost minions and
  *   targeted Battlecries ask for a choice).
  * - Click your minion or armed hero, then an enemy, to attack.
+ * - Press the hero power button, then click one of your minions to sacrifice it
+ *   (Blood Offering). Some powers then ask for a target.
  * - Right click anywhere or press Cancel to stop the current selection.
  *
  * Each turn has a time limit (see {@link TurnTimer}). The countdown starts
@@ -63,7 +64,8 @@ public class GameScreen extends BaseScreen {
         SPELL_TARGET,    // a targeted spell is waiting for a target
         SACRIFICE,       // a blood cost minion is waiting for sacrifices
         BATTLECRY_TARGET, // a minion with a targeted Battlecry is waiting for a target
-        POWER_TARGET     // the hero power is waiting for a target
+        OFFERING,        // the hero power is waiting for a friendly minion to sacrifice
+        POWER_TARGET     // the hero power has its offering and is waiting for a target
     }
 
     private static final String SURRENDER_TEXT = "Surrender";
@@ -81,6 +83,8 @@ public class GameScreen extends BaseScreen {
     private GameCharacter selectedAttacker;
     private Card pendingCard;
     private final List<Minion> sacrifices = new ArrayList<>();
+    /** Minion chosen as the hero power's offering while a target is being chosen. */
+    private Minion pendingOffering;
 
     // Layout parts that are refilled on refresh
     private final HBox enemyHeroRow = new HBox(20);
@@ -211,7 +215,8 @@ public class GameScreen extends BaseScreen {
             heroPowerButton.setText(power.getName() + " (" + power.getManaCost() + ")");
             heroPowerButton.setTooltip(new Tooltip(power.getDescription()));
             heroPowerButton.setDisable(power.isUsedThisTurn()
-                    || !me.getMana().canAfford(power.getManaCost()));
+                    || !me.getMana().canAfford(power.getManaCost())
+                    || me.getBoard().size() == 0);
         }
         cancelButton.setDisable(mode == Mode.IDLE);
     }
@@ -269,7 +274,14 @@ public class GameScreen extends BaseScreen {
                 // Minions hidden behind a Taunt minion cannot be attacked.
                 view.setTargetable(!mine && !game.isBlockedByTaunt(character));
             }
-            case SPELL_TARGET, POWER_TARGET -> view.setTargetable(true);
+            case SPELL_TARGET -> view.setTargetable(true);
+            case OFFERING -> view.setTargetable(mine && character instanceof Minion);
+            case POWER_TARGET -> {
+                // The offering dies before the power resolves, so it is not a valid target.
+                boolean offered = character == pendingOffering;
+                view.setSacrificed(offered);
+                view.setTargetable(!offered);
+            }
             case SACRIFICE -> {
                 if (mine && character instanceof Minion minion) {
                     view.setTargetable(true);
@@ -344,9 +356,21 @@ public class GameScreen extends BaseScreen {
                 playCard(pendingCard, PlayContext.withTarget(character));
                 resetMode();
             }
+            case OFFERING -> {
+                if (mine && character instanceof Minion minion) {
+                    chooseOffering(minion);
+                } else {
+                    showMessage("Choose one of your own minions to sacrifice");
+                }
+            }
             case POWER_TARGET -> {
-                doAction(() -> game.useHeroPower(character), Sfx.HERO_POWER);
-                resetMode();
+                if (character == pendingOffering) {
+                    showMessage("That minion is being sacrificed. Choose another target");
+                } else {
+                    Minion offering = pendingOffering;
+                    doAction(() -> game.useHeroPower(offering, character), Sfx.HERO_POWER);
+                    resetMode();
+                }
             }
             case SACRIFICE -> {
                 if (mine && character instanceof Minion minion) {
@@ -396,13 +420,26 @@ public class GameScreen extends BaseScreen {
             return;
         }
         cancelSelection();
+        if (game.getCurrentPlayer().getBoard().size() == 0) {
+            showMessage("You need a minion to sacrifice");
+        } else {
+            mode = Mode.OFFERING;
+            showMessage("Choose one of your minions to sacrifice for " + power.getName());
+        }
+        refresh();
+    }
+
+    /** The player picked the minion to sacrifice for the hero power. */
+    private void chooseOffering(Minion offering) {
+        HeroPower power = game.getCurrentPlayer().getHero().getHeroPower();
         if (power.requiresTarget()) {
+            pendingOffering = offering;
             mode = Mode.POWER_TARGET;
             showMessage("Choose a target for " + power.getName());
         } else {
-            doAction(() -> game.useHeroPower((Damageable) null), Sfx.HERO_POWER);
+            doAction(() -> game.useHeroPower(offering, null), Sfx.HERO_POWER);
+            resetMode();
         }
-        refresh();
     }
 
     private void onEndTurn() {
@@ -499,6 +536,7 @@ public class GameScreen extends BaseScreen {
         mode = Mode.IDLE;
         selectedAttacker = null;
         pendingCard = null;
+        pendingOffering = null;
         sacrifices.clear();
     }
 

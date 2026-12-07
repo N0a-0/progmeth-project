@@ -67,7 +67,7 @@ public final class DeckFactory {
      * Rat King: fill the board with Rats and Deathrattle bodies, grow Grave Feaster
      * from deaths, then trade the board for blood-cost giants.
      * 6 blood-cost minions need 11 sacrifices; the cheap cards alone make 16 bodies
-     * (plus Rat King's Rats and the hero power), so fodder rarely runs out.
+     * (plus Rat King's Rats and the Rat left by Rat Offering), so fodder rarely runs out.
      * Stone Guardians give some armor, because the deck has no healing. Average cost 2.55.
      */
     public static List<Card> squealerRatKing() {
@@ -178,7 +178,7 @@ public final class DeckFactory {
 
     /**
      * Shadow Rush: cheap Charge minions and weapons hit the enemy hero from turn 1,
-     * Shadow Shot adds 2 damage a turn, Piercing Shot clears Taunt blockers.
+     * Dark Pact turns minions that already attacked into extra mana, Piercing Shot clears Taunt blockers.
      * Average cost 2.1 and no card draw: strong early, runs out of cards late.
      */
     public static List<Card> hunterShadowRush() {
