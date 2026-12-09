@@ -106,7 +106,10 @@ public final class SceneManager {
 
     public static void showGameOver(GameManager game) {
         SoundManager.stopMusic();
-        SoundManager.play(SoundManager.Sfx.VICTORY);
+        // A draw has no winner, so there is nothing to celebrate.
+        if (game.getWinner() != null) {
+            SoundManager.play(SoundManager.Sfx.VICTORY);
+        }
         show(new GameOverScreen(game));
     }
 

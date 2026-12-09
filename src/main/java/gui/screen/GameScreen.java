@@ -74,6 +74,15 @@ public class GameScreen extends BaseScreen {
     private static final int TIMER_WARNING_SECONDS = 10;
     private static final String TIMER_WARNING_CLASS = "timer-warning";
 
+    private static final double SIDE_PANEL_WIDTH = 230;
+    /** Normal gap between cards in hand when they all fit. */
+    private static final double HAND_SPACING = 8;
+    /**
+     * Width the hand may use: the window minus the side panel and the paddings
+     * around the field and the hand row (with a small safety margin).
+     */
+    private static final double HAND_AREA_WIDTH = SceneManager.WIDTH - SIDE_PANEL_WIDTH - 40;
+
     private final GameManager game;
     private final TurnTimer turnTimer = new TurnTimer();
     /** Ticks once per second while a turn is running. */
@@ -91,7 +100,7 @@ public class GameScreen extends BaseScreen {
     private final HBox enemyBoard = new HBox(12);
     private final HBox myBoard = new HBox(12);
     private final HBox myHeroRow = new HBox(20);
-    private final HBox handRow = new HBox(8);
+    private final HBox handRow = new HBox(HAND_SPACING);
 
     // Side panel
     private final Label turnLabel = new Label();
@@ -182,7 +191,7 @@ public class GameScreen extends BaseScreen {
                 myInfo, manaLabel, heroPowerButton, cancelButton, endTurnButton, surrenderButton);
         panel.getStyleClass().add("side-panel");
         panel.setPadding(new Insets(16));
-        panel.setPrefWidth(230);
+        panel.setPrefWidth(SIDE_PANEL_WIDTH);
         return panel;
     }
 
@@ -250,10 +259,15 @@ public class GameScreen extends BaseScreen {
 
     private void fillHand(Player me) {
         handRow.getChildren().clear();
+        handRow.setSpacing(handSpacing(me.getHand().size()));
         for (Card card : me.getHand().getCards()) {
             CardView view = new CardView(card);
-            view.setPlayable(mode == Mode.IDLE && me.getMana().canAfford(card.getManaCost()));
+            view.setPlayable(mode == Mode.IDLE && canStartPlaying(me, card));
             view.setMarked(card == pendingCard);
+            // Cards may overlap in a full hand: draw the hovered card on top of its neighbours.
+            // (viewOrder changes only the drawing order, not the position in the row.)
+            view.setOnMouseEntered(event -> view.setViewOrder(-1));
+            view.setOnMouseExited(event -> view.setViewOrder(0));
             view.setOnMouseClicked(event -> {
                 if (event.getButton() == MouseButton.PRIMARY) {
                     event.consume();
@@ -262,6 +276,30 @@ public class GameScreen extends BaseScreen {
             });
             handRow.getChildren().add(view);
         }
+    }
+
+    /**
+     * Gap between cards in hand. When the cards do not fit in the hand area,
+     * the gap becomes negative so the cards overlap like a fan.
+     */
+    private static double handSpacing(int cardCount) {
+        if (cardCount <= 1) {
+            return HAND_SPACING;
+        }
+        double free = HAND_AREA_WIDTH - cardCount * CardView.WIDTH;
+        return Math.min(HAND_SPACING, free / (cardCount - 1));
+    }
+
+    /**
+     * Quick check before a card asks the player for targets or sacrifices:
+     * enough mana and, for a blood-cost minion, enough minions to sacrifice.
+     * The full rules are still checked by GameManager when the card is played.
+     */
+    private static boolean canStartPlaying(Player me, Card card) {
+        if (!me.getMana().canAfford(card.getManaCost())) {
+            return false;
+        }
+        return !(card instanceof MinionCard minion) || minion.hasEnoughSacrifices(me);
     }
 
     /** Sets the highlight style of one character based on the current mode. */
@@ -306,13 +344,23 @@ public class GameScreen extends BaseScreen {
         if (mode != Mode.IDLE) {
             cancelSelection();
         }
+        Player me = game.getCurrentPlayer();
+        if (!me.getMana().canAfford(card.getManaCost())) {
+            rejectClick("Not enough mana");
+            return;
+        }
+        if (card instanceof MinionCard minion && !minion.hasEnoughSacrifices(me)) {
+            rejectClick(card.getName() + " needs " + minion.getBloodCost()
+                    + " of your minions to sacrifice");
+            return;
+        }
         if (card instanceof MinionCard minion && minion.getBloodCost() > 0) {
             pendingCard = card;
             sacrifices.clear();
             mode = Mode.SACRIFICE;
             showMessage("Choose " + minion.getBloodCost() + " of your minions to sacrifice");
         } else if (card instanceof MinionCard minion && minion.battlecryRequiresTarget()) {
-            if (!game.getCurrentPlayer().getBoard().hasSpace()) {
+            if (!me.getBoard().hasSpace()) {
                 showMessage("Your board is full");
             } else {
                 startBattlecryTarget(minion);
@@ -588,6 +636,13 @@ public class GameScreen extends BaseScreen {
             SceneManager.showGameOver(game);
         }
         return true;
+    }
+
+    /** Refuses a click with a message and the error sound. */
+    private void rejectClick(String text) {
+        SoundManager.play(Sfx.ERROR);
+        showMessage(text);
+        refresh();
     }
 
     private void showMessage(String text) {

@@ -161,6 +161,17 @@ public class MinionCard extends Card {
         return bloodCost;
     }
 
+    /**
+     * Checks only the number of minions, so the GUI can refuse a blood-cost card
+     * before asking the player to choose sacrifices. Full validation is still
+     * done by {@link #validate} when the card is played.
+     *
+     * @return true if {@code owner} has at least as many minions on the board as the blood cost
+     */
+    public boolean hasEnoughSacrifices(Player owner) {
+        return owner.getBoard().size() >= bloodCost;
+    }
+
     public boolean hasKeyword(Keyword keyword) {
         return keywords.contains(keyword);
     }

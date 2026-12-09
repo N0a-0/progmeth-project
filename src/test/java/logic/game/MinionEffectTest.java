@@ -141,4 +141,23 @@ class MinionEffectTest {
         game.playCard(wraith, PlayContext.withSacrifices(List.of(rat)));
         assertEquals(19, second.getHero().getHealth());
     }
+
+    // ---------------- Blood cost check ----------------
+
+    @Test
+    void bloodCostCardNeedsEnoughMinionsOnBoard() {
+        MinionCard colossus = CardLibrary.bloodColossus(); // blood cost 2
+        assertFalse(colossus.hasEnoughSacrifices(first));
+
+        placeAwakeMinion(first, CardLibrary.riverScout());
+        assertFalse(colossus.hasEnoughSacrifices(first));
+
+        placeAwakeMinion(first, CardLibrary.riverScout());
+        assertTrue(colossus.hasEnoughSacrifices(first));
+    }
+
+    @Test
+    void minionWithoutBloodCostNeedsNoSacrifices() {
+        assertTrue(CardLibrary.riverScout().hasEnoughSacrifices(first));
+    }
 }
