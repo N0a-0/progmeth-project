@@ -4,5 +4,5 @@ Put the pictures for these cards in this folder (PNG or JPG).
 
 [x] the_coin.png   The Coin (Spell - second player gets it)
 [x] hound_pup.png  Hound Pup (Minion - from Grave Hound / Blood Colossus)
-[ ] rat.png        Rat (Minion - from Squealer hero power, Plague Rat, Rat King, Rat Nest)
+[x] rat.png        Rat (Minion - from Squealer hero power, Plague Rat, Rat King, Rat Nest)
 [x] cinder.png     Cinder (Spell - from Archmage of Embers)
