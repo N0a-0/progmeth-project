@@ -16,11 +16,20 @@ public class DamageMinionEffect implements Effect {
     private final int amount;
     private final int amountVsTaunt;
 
+    /**
+     * @param amount        damage dealt to a minion without Taunt
+     * @param amountVsTaunt damage dealt to a minion with Taunt
+     */
     public DamageMinionEffect(int amount, int amountVsTaunt) {
         this.amount = amount;
         this.amountVsTaunt = amountVsTaunt;
     }
 
+    /**
+     * Deals the same damage whether or not the minion has Taunt.
+     *
+     * @param amount damage dealt to the chosen minion
+     */
     public DamageMinionEffect(int amount) {
         this(amount, amount);
     }
@@ -45,10 +54,12 @@ public class DamageMinionEffect implements Effect {
         return true;
     }
 
+    /** @return damage dealt to a minion without Taunt */
     public int getAmount() {
         return amount;
     }
 
+    /** @return damage dealt to a minion with Taunt */
     public int getAmountVsTaunt() {
         return amountVsTaunt;
     }

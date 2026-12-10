@@ -14,6 +14,10 @@ import java.util.List;
  */
 public record PlayContext(Damageable target, List<Minion> sacrifices) {
 
+    /**
+     * Copies the sacrifice list so it cannot change later.
+     * A {@code null} list becomes an empty list.
+     */
     public PlayContext {
         sacrifices = (sacrifices == null) ? List.of() : List.copyOf(sacrifices);
     }

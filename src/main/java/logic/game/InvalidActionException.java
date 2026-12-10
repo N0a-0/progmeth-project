@@ -9,6 +9,7 @@ public class InvalidActionException extends Exception {
 
     private static final long serialVersionUID = 1L;
 
+    /** @param message explanation of the broken rule, shown to the player */
     public InvalidActionException(String message) {
         super(message);
     }

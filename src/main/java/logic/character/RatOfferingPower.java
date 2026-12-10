@@ -11,6 +11,7 @@ import logic.game.Player;
  */
 public class RatOfferingPower extends HeroPower {
 
+    /** Creates Squealer's power (1 mana): summon a 1/1 Rat and draw a card. */
     public RatOfferingPower() {
         super("Rat Offering", 1, "Sacrifice a friendly minion. Summon a 1/1 Rat and draw a card.");
     }

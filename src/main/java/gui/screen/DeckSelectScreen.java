@@ -20,6 +20,10 @@ public class DeckSelectScreen extends SelectionScreen<DeckDefinition> {
     private final int playerIndex;
     private final HeroDefinition hero;
 
+    /**
+     * @param setup       choices made so far; the player must have chosen a hero
+     * @param playerIndex 0 for Player 1, 1 for Player 2
+     */
     public DeckSelectScreen(GameSetup setup, int playerIndex) {
         super("deck-select", setup.getHero(playerIndex).getDecks(), setup.getDeck(playerIndex));
         this.setup = setup;

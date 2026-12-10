@@ -7,7 +7,9 @@ package logic.game;
  */
 public class Mana {
 
+    /** Normal maximum number of mana crystals. */
     public static final int NORMAL_MAX = 10;
+    /** Highest possible crystal cap, and the most mana that can be available at once. */
     public static final int ABSOLUTE_MAX = 20;
 
     private int crystals;
@@ -26,6 +28,7 @@ public class Mana {
         available = crystals;
     }
 
+    /** @return true if at least {@code cost} mana is available */
     public boolean canAfford(int cost) {
         return cost <= available;
     }
@@ -53,14 +56,17 @@ public class Mana {
         crystalCap = Math.max(crystalCap, Math.min(ABSOLUTE_MAX, newCap));
     }
 
+    /** @return number of mana crystals (available mana is refilled to this value each turn) */
     public int getCrystals() {
         return crystals;
     }
 
+    /** @return mana that can still be spent this turn */
     public int getAvailable() {
         return available;
     }
 
+    /** @return the most crystals the player can have (10 unless a card raised it) */
     public int getCrystalCap() {
         return crystalCap;
     }

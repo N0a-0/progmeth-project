@@ -8,19 +8,26 @@ import logic.effect.Effect;
  */
 public class Hero extends GameCharacter {
 
+    /** Starting and maximum health of every hero. */
     public static final int DEFAULT_MAX_HEALTH = 20;
 
     private int armor;
     private Weapon weapon;
-    private HeroPower heroPower;
+    private final HeroPower heroPower;
     /** Classpath path of the portrait image, or {@code null} for no picture. */
     private String portraitPath;
 
+    /**
+     * Creates a hero with {@link #DEFAULT_MAX_HEALTH} health, no armor and no weapon.
+     *
+     * @param heroPower the hero's power, or {@code null} for none
+     */
     public Hero(String name, HeroPower heroPower) {
         super(name, DEFAULT_MAX_HEALTH);
         this.heroPower = heroPower;
     }
 
+    /** Creates a hero without a hero power. */
     public Hero(String name) {
         this(name, null);
     }
@@ -72,6 +79,7 @@ public class Hero extends GameCharacter {
         }
     }
 
+    /** Adds armor to the hero. Amounts of 0 or less are ignored. */
     public void gainArmor(int amount) {
         if (amount > 0) {
             armor += amount;
@@ -94,26 +102,27 @@ public class Hero extends GameCharacter {
         this.weapon = newWeapon;
     }
 
+    /** @return current armor, which absorbs damage before health */
     public int getArmor() {
         return armor;
     }
 
+    /** @return the equipped weapon, or {@code null} if the hero has none */
     public Weapon getWeapon() {
         return weapon;
     }
 
+    /** @return the hero power, or {@code null} if this hero has none */
     public HeroPower getHeroPower() {
         return heroPower;
     }
 
-    public void setHeroPower(HeroPower heroPower) {
-        this.heroPower = heroPower;
-    }
-
+    /** @return classpath path of the portrait image, or {@code null} for no picture */
     public String getPortraitPath() {
         return portraitPath;
     }
 
+    /** @param portraitPath classpath path of the portrait image, or {@code null} for no picture */
     public void setPortraitPath(String portraitPath) {
         this.portraitPath = portraitPath;
     }

@@ -12,6 +12,7 @@ public class DarkPactPower extends HeroPower {
 
     private static final int MANA_GAINED = 1;
 
+    /** Creates Shadow Hunter's power (0 mana): gain 1 mana this turn only. */
     public DarkPactPower() {
         super("Dark Pact", 0,
                 "Sacrifice a friendly minion. Gain " + MANA_GAINED + " Mana this turn only.");

@@ -8,7 +8,6 @@ import logic.character.DarkPactPower;
 import logic.character.HeroPower;
 import logic.character.Minion;
 import logic.character.RatOfferingPower;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -26,9 +25,12 @@ class HeroPowerTest {
     private Player second;
     private GameManager game;
 
-    @BeforeEach
-    void setUp() throws InvalidActionException {
-        first = TestHelper.playerWithDeck("P1", 30);
+    /**
+     * Starts a game where the first player's hero has the given power
+     * and enough mana for any test.
+     */
+    private void startWith(HeroPower power) throws InvalidActionException {
+        first = TestHelper.playerWithDeck("P1", 30, power);
         second = TestHelper.playerWithDeck("P2", 30);
         game = TestHelper.startedGame(first, second);
         TestHelper.giveMana(first, 10);
@@ -48,7 +50,7 @@ class HeroPowerTest {
 
     @Test
     void offeringIsSacrificedAndManaIsSpent() throws InvalidActionException {
-        first.getHero().setHeroPower(new BloodBulwarkPower());
+        startWith(new BloodBulwarkPower());
         Minion squire = placeSquire(first);
         int manaBefore = first.getMana().getAvailable();
 
@@ -60,8 +62,8 @@ class HeroPowerTest {
     }
 
     @Test
-    void powerNeedsAFriendlyMinionAndCostsNothingWithout() {
-        first.getHero().setHeroPower(new BloodBulwarkPower());
+    void powerNeedsAFriendlyMinionAndCostsNothingWithout() throws InvalidActionException {
+        startWith(new BloodBulwarkPower());
         Minion enemy = placeSquire(second);
         int manaBefore = first.getMana().getAvailable();
 
@@ -75,7 +77,7 @@ class HeroPowerTest {
 
     @Test
     void heroPowerCanBeUsedOnlyOncePerTurn() throws InvalidActionException {
-        first.getHero().setHeroPower(new BloodBulwarkPower());
+        startWith(new BloodBulwarkPower());
         Minion a = placeSquire(first);
         Minion b = placeSquire(first);
 
@@ -88,7 +90,7 @@ class HeroPowerTest {
 
     @Test
     void offeringTriggersItsDeathrattle() throws InvalidActionException {
-        first.getHero().setHeroPower(new BloodBulwarkPower());
+        startWith(new BloodBulwarkPower());
         Minion colossus = place(first, CardLibrary.bloodColossus()); // Deathrattle: 2 Hound Pups
 
         game.useHeroPower(colossus, null);
@@ -101,7 +103,7 @@ class HeroPowerTest {
 
     @Test
     void bloodBulwarkGivesArmorEqualToCurrentHealth() throws InvalidActionException {
-        first.getHero().setHeroPower(new BloodBulwarkPower());
+        startWith(new BloodBulwarkPower());
         Minion squire = placeSquire(first);
         squire.takeDamage(1); // 2/2 now
 
@@ -114,7 +116,7 @@ class HeroPowerTest {
 
     @Test
     void bloodFlameDealsDamageEqualToAttack() throws InvalidActionException {
-        first.getHero().setHeroPower(new BloodFlamePower());
+        startWith(new BloodFlamePower());
         Minion squire = placeSquire(first); // attack 2
 
         game.useHeroPower(squire, second.getHero());
@@ -123,8 +125,8 @@ class HeroPowerTest {
     }
 
     @Test
-    void bloodFlameNeedsATargetOtherThanTheOffering() {
-        first.getHero().setHeroPower(new BloodFlamePower());
+    void bloodFlameNeedsATargetOtherThanTheOffering() throws InvalidActionException {
+        startWith(new BloodFlamePower());
         Minion squire = placeSquire(first);
         int manaBefore = first.getMana().getAvailable();
 
@@ -140,7 +142,7 @@ class HeroPowerTest {
 
     @Test
     void ratOfferingSummonsRatAndDrawsCard() throws InvalidActionException {
-        first.getHero().setHeroPower(new RatOfferingPower());
+        startWith(new RatOfferingPower());
         Minion squire = placeSquire(first);
         int handBefore = first.getHand().size();
 
@@ -153,7 +155,7 @@ class HeroPowerTest {
 
     @Test
     void ratOfferingWorksOnFullBoardBecauseTheOfferingFreesASlot() throws InvalidActionException {
-        first.getHero().setHeroPower(new RatOfferingPower());
+        startWith(new RatOfferingPower());
         Minion offering = placeSquire(first);
         for (int i = 1; i < Board.MAX_SIZE; i++) {
             placeSquire(first);
@@ -169,7 +171,7 @@ class HeroPowerTest {
 
     @Test
     void darkPactIsFreeAndGivesOneManaThisTurn() throws InvalidActionException {
-        first.getHero().setHeroPower(new DarkPactPower());
+        startWith(new DarkPactPower());
         Minion squire = placeSquire(first);
         int manaBefore = first.getMana().getAvailable();
 

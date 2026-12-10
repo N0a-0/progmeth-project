@@ -15,6 +15,10 @@ public class CompositeEffect implements Effect {
 
     private final List<Effect> effects;
 
+    /**
+     * @param effects the effects to apply, in order (at least one)
+     * @throws IllegalArgumentException if no effect is given
+     */
     public CompositeEffect(Effect... effects) {
         if (effects.length == 0) {
             throw new IllegalArgumentException("A composite effect needs at least one effect");
@@ -52,6 +56,7 @@ public class CompositeEffect implements Effect {
         return false;
     }
 
+    /** @return the parts of this effect, in order (read-only) */
     public List<Effect> getEffects() {
         return effects;
     }

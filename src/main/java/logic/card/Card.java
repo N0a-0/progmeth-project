@@ -16,6 +16,15 @@ public abstract class Card {
     private final Rarity rarity;
     private final String description;
 
+    /**
+     * Sets the data shared by all cards.
+     *
+     * @param name        card name; must not be null or blank
+     * @param manaCost    mana needed to play the card; must not be negative
+     * @param rarity      card rarity, or {@code null} for {@link Rarity#COMMON}
+     * @param description card text, or {@code null} for no text
+     * @throws IllegalArgumentException if the name is blank or the mana cost is negative
+     */
     protected Card(String name, int manaCost, Rarity rarity, String description) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Card name must not be empty");
@@ -47,18 +56,22 @@ public abstract class Card {
     /** @return a new independent copy of this card (used when building decks) */
     public abstract Card copy();
 
+    /** @return the card name */
     public String getName() {
         return name;
     }
 
+    /** @return mana needed to play this card */
     public int getManaCost() {
         return manaCost;
     }
 
+    /** @return the card rarity (never {@code null}) */
     public Rarity getRarity() {
         return rarity;
     }
 
+    /** @return card text shown to the player (empty if the card has none) */
     public String getDescription() {
         return description;
     }

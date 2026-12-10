@@ -9,6 +9,7 @@ public class DealDamageEffect implements Effect {
 
     private final int amount;
 
+    /** @param amount damage dealt to the chosen target */
     public DealDamageEffect(int amount) {
         this.amount = amount;
     }
@@ -25,6 +26,7 @@ public class DealDamageEffect implements Effect {
         return true;
     }
 
+    /** @return damage dealt to the chosen target */
     public int getAmount() {
         return amount;
     }

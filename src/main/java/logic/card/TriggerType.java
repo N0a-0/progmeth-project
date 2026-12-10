@@ -16,6 +16,7 @@ public enum TriggerType {
         this.label = label;
     }
 
+    /** @return short name of the trigger, shown on the minion in the GUI */
     public String getLabel() {
         return label;
     }

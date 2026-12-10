@@ -9,6 +9,7 @@ import logic.game.Player;
  */
 public class BloodBulwarkPower extends HeroPower {
 
+    /** Creates Iron Knight's power (1 mana): gain armor equal to the sacrificed minion's health. */
     public BloodBulwarkPower() {
         super("Blood Bulwark", 1, "Sacrifice a friendly minion. Gain Armor equal to its Health.");
     }

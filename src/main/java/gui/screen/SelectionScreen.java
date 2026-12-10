@@ -24,6 +24,12 @@ public abstract class SelectionScreen<T> extends BaseScreen {
     private final Button confirmButton = new Button("Confirm");
     private T selected;
 
+    /**
+     * @param styleClass       CSS class of this screen
+     * @param options          the choices shown to the player
+     * @param initialSelection option selected at the start, or {@code null};
+     *                         ignored if it is not one of the options
+     */
     protected SelectionScreen(String styleClass, List<T> options, T initialSelection) {
         super(styleClass);
         this.options = List.copyOf(options);

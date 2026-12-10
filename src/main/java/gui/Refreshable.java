@@ -7,5 +7,6 @@ package gui;
  */
 public interface Refreshable {
 
+    /** Redraws this element from the current game state. */
     void refresh();
 }

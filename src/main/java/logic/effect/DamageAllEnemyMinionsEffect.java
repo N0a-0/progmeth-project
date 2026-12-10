@@ -12,6 +12,7 @@ public class DamageAllEnemyMinionsEffect implements Effect {
 
     private final int amount;
 
+    /** @param amount damage dealt to each enemy minion */
     public DamageAllEnemyMinionsEffect(int amount) {
         this.amount = amount;
     }
@@ -25,6 +26,7 @@ public class DamageAllEnemyMinionsEffect implements Effect {
         }
     }
 
+    /** @return damage dealt to each enemy minion */
     public int getAmount() {
         return amount;
     }

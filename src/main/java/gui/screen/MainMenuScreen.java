@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
  */
 public class MainMenuScreen extends BaseScreen {
 
+    /** Builds the main menu. */
     public MainMenuScreen() {
         super("main-menu");
         init();

@@ -7,6 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests for the turn time limit in {@link TurnTimer}.
+ * <p>
+ * The first two turns get 45 seconds and later turns 75 seconds. The countdown
+ * reports running out only once, does not count while stopped, restarts with
+ * the new limit, and the time is shown as m:ss.
+ */
 class TurnTimerTest {
 
     @Test

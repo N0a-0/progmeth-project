@@ -16,7 +16,9 @@ import logic.character.Weapon;
  */
 public class HeroView extends CharacterView<Hero> {
 
+    /** Width of the hero view in pixels. */
     public static final double WIDTH = 210;
+    /** Height of the hero view in pixels. */
     public static final double HEIGHT = 120;
     private static final double PORTRAIT_SIZE = 96;
 
@@ -25,6 +27,11 @@ public class HeroView extends CharacterView<Hero> {
     private final Label armor = new Label();
     private final Label weapon = new Label();
 
+    /**
+     * Builds the view and fills it with the hero's current values.
+     *
+     * @param hero the hero to show
+     */
     public HeroView(Hero hero) {
         super(hero, "hero");
         CardView.fixSize(this, WIDTH, HEIGHT);

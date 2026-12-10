@@ -7,6 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests for {@link Hero}: starting health, armor and weapons.
+ * <p>
+ * Armor must absorb damage before health, and a hero can attack only with a
+ * weapon that loses durability and breaks. Mistakes here would let heroes
+ * die too early or attack without a weapon.
+ */
 class HeroTest {
 
     @Test

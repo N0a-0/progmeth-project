@@ -22,10 +22,12 @@ import java.util.Random;
  */
 public class GameManager {
 
-    /** Current stage of the game. */
+    /** Current stage of the game: MULLIGAN (choosing starting cards), PLAYING or GAME_OVER. */
     public enum Phase { MULLIGAN, PLAYING, GAME_OVER }
 
+    /** Number of cards in the first player's starting hand. */
     public static final int FIRST_PLAYER_START_CARDS = 3;
+    /** Number of cards in the second player's starting hand (The Coin is added after the mulligan). */
     public static final int SECOND_PLAYER_START_CARDS = 4;
 
     private final Player[] players;
@@ -46,6 +48,12 @@ public class GameManager {
         this.random = random;
     }
 
+    /**
+     * Creates a game that shuffles with a new random source.
+     *
+     * @param first  player who goes first
+     * @param second player who goes second (receives The Coin)
+     */
     public GameManager(Player first, Player second) {
         this(first, second, new Random());
     }
@@ -344,26 +352,41 @@ public class GameManager {
     // Getters
     // ------------------------------------------------------------------
 
+    /** @return the player whose turn it is */
     public Player getCurrentPlayer() {
         return players[currentIndex];
     }
 
+    /**
+     * @return the other player of this game
+     * @throws IllegalArgumentException if {@code player} is not in this game
+     */
     public Player getOpponentOf(Player player) {
         return players[1 - indexOf(player)];
     }
 
+    /**
+     * @param index 0 for the first player, 1 for the second player
+     * @return that player
+     */
     public Player getPlayer(int index) {
         return players[index];
     }
 
+    /** @return the current stage of the game */
     public Phase getPhase() {
         return phase;
     }
 
+    /**
+     * @return number of turns started so far, counting the turns of both players
+     *         (0 during the mulligan)
+     */
     public int getTurnNumber() {
         return turnNumber;
     }
 
+    /** @return true if the player has finished their mulligan */
     public boolean isMulliganDone(Player player) {
         return mulliganDone[indexOf(player)];
     }
@@ -373,6 +396,7 @@ public class GameManager {
         return winner;
     }
 
+    /** @return true once the game has ended */
     public boolean isGameOver() {
         return phase == Phase.GAME_OVER;
     }

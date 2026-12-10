@@ -9,6 +9,7 @@ public class GainArmorEffect implements Effect {
 
     private final int amount;
 
+    /** @param amount armor gained by the source player's hero */
     public GainArmorEffect(int amount) {
         this.amount = amount;
     }
@@ -18,6 +19,7 @@ public class GainArmorEffect implements Effect {
         source.getHero().gainArmor(amount);
     }
 
+    /** @return armor gained by the source player's hero */
     public int getAmount() {
         return amount;
     }

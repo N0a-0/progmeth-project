@@ -22,7 +22,9 @@ import java.util.List;
  */
 public class MinionView extends CharacterView<Minion> {
 
+    /** Width of a minion on the board in pixels. */
     public static final double WIDTH = 110;
+    /** Height of a minion on the board in pixels. */
     public static final double HEIGHT = 130;
 
     private static final double ART_WIDTH = 90;
@@ -38,6 +40,11 @@ public class MinionView extends CharacterView<Minion> {
     private final Label attack = new Label();
     private final Label health = new Label();
 
+    /**
+     * Builds the view and fills it with the minion's current values.
+     *
+     * @param minion the minion to show
+     */
     public MinionView(Minion minion) {
         super(minion, "minion");
         CardView.fixSize(this, WIDTH, HEIGHT);

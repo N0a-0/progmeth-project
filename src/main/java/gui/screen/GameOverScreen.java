@@ -16,6 +16,7 @@ public class GameOverScreen extends BaseScreen {
 
     private final GameManager game;
 
+    /** @param game the finished game */
     public GameOverScreen(GameManager game) {
         super("game-over");
         this.game = game;

@@ -7,6 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests for {@link Mana}: crystals, refill, spending and temporary mana.
+ * <p>
+ * Crystals stop at 10 (or at most 20 when the cap is raised), mana cannot be
+ * spent below 0, and temporary mana such as The Coin does not add a crystal.
+ */
 class ManaTest {
 
     @Test

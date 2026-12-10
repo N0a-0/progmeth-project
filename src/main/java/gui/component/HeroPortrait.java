@@ -15,6 +15,11 @@ import javafx.scene.shape.Rectangle;
  */
 public class HeroPortrait extends StackPane {
 
+    /**
+     * @param imagePath classpath path of the picture, or {@code null} for none
+     * @param heroName  hero name; its first letter is shown when there is no picture
+     * @param size      width and height in pixels
+     */
     public HeroPortrait(String imagePath, String heroName, double size) {
         getStyleClass().add("hero-portrait");
         setPrefSize(size, size);

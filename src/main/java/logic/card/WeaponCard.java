@@ -51,10 +51,12 @@ public class WeaponCard extends Card {
                 attack, durability, afterAttackEffect);
     }
 
+    /** @return attack of the weapon this card equips */
     public int getAttack() {
         return attack;
     }
 
+    /** @return starting durability of the weapon this card equips */
     public int getDurability() {
         return durability;
     }

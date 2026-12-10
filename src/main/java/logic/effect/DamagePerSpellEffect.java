@@ -13,6 +13,11 @@ public class DamagePerSpellEffect implements Effect {
     private final int damagePerSpell;
     private final int maxDamage;
 
+    /**
+     * @param damagePerSpell damage for each spell already cast this turn
+     * @param maxDamage      highest damage this effect can deal
+     * @throws IllegalArgumentException if a value is 0 or less
+     */
     public DamagePerSpellEffect(int damagePerSpell, int maxDamage) {
         if (damagePerSpell <= 0 || maxDamage <= 0) {
             throw new IllegalArgumentException("Damage values must be > 0");
@@ -31,10 +36,12 @@ public class DamagePerSpellEffect implements Effect {
         game.getOpponentOf(source).getHero().takeDamage(damageFor(source));
     }
 
+    /** @return damage for each spell already cast this turn */
     public int getDamagePerSpell() {
         return damagePerSpell;
     }
 
+    /** @return highest damage this effect can deal */
     public int getMaxDamage() {
         return maxDamage;
     }

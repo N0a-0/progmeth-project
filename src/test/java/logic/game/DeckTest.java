@@ -11,6 +11,13 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/**
+ * Tests for the deck building rules in {@link Deck#validate}.
+ * <p>
+ * A deck must have exactly the required size, at most 2 copies of a card and
+ * only 1 copy of a legendary. These rules are checked when a pre-made deck
+ * is created, so a broken deck is found before a game starts.
+ */
 class DeckTest {
 
     @Test

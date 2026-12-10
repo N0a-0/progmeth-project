@@ -16,6 +16,15 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests for the main game flow in {@link GameManager}.
+ * <p>
+ * Covers starting hands and The Coin, passing the turn and gaining mana,
+ * paying mana, summoning sickness and Charge, combat damage on both sides,
+ * blood cost (correct number of sacrifices, own minions only, works on a full
+ * board, Deathrattle resolves before the new minion is placed) and ending the
+ * game when a hero dies. These are the core rules every turn depends on.
+ */
 class GameManagerTest {
 
     private Player first;

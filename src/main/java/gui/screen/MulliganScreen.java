@@ -29,6 +29,13 @@ public class MulliganScreen extends BaseScreen {
     private final HBox cardRow = new HBox(14);
     private final Label message = new Label();
 
+    /**
+     * Builds the mulligan of one player and covers it until that player is ready,
+     * so the other player cannot see the hand.
+     *
+     * @param game        the started game
+     * @param playerIndex 0 for Player 1, 1 for Player 2
+     */
     public MulliganScreen(GameManager game, int playerIndex) {
         super("mulligan");
         this.game = game;

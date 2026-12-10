@@ -12,6 +12,14 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests for choosing heroes and decks before the game
+ * ({@link GameSetup}, {@link HeroRoster}).
+ * <p>
+ * Checks that every hero has two legal decks and an existing portrait, that
+ * each game gets new card objects, that a deck can only be chosen after its
+ * hero, and that the game is built only when both players have chosen.
+ */
 class GameSetupTest {
 
     private final HeroDefinition heroA = HeroRoster.getHeroes().get(0);

@@ -17,6 +17,11 @@ public class DeckDefinition {
     private final String description;
     private final Supplier<List<Card>> cardSupplier;
 
+    /**
+     * @param name         deck name shown on the deck selection screen
+     * @param description  short text about how the deck plays
+     * @param cardSupplier builds a new list of cards each time a deck is created
+     */
     public DeckDefinition(String name, String description, Supplier<List<Card>> cardSupplier) {
         this.name = name;
         this.description = description;
@@ -43,10 +48,12 @@ public class DeckDefinition {
         return counts;
     }
 
+    /** @return the deck name */
     public String getName() {
         return name;
     }
 
+    /** @return short text about how the deck plays */
     public String getDescription() {
         return description;
     }

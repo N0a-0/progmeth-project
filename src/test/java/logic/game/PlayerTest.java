@@ -7,6 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests for drawing cards and ownership in {@link Player}.
+ * <p>
+ * A card drawn into a full hand (10 cards) is burned, drawing from an empty
+ * deck makes the player lose (fatigue), and a player owns only their own hero
+ * and minions, which the game uses to check targets.
+ */
 class PlayerTest {
 
     @Test

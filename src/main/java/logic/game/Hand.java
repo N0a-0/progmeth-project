@@ -11,6 +11,7 @@ import java.util.List;
  */
 public class Hand {
 
+    /** Maximum number of cards in a hand. A card drawn into a full hand is burned. */
     public static final int MAX_SIZE = 10;
 
     private final List<Card> cards = new ArrayList<>();
@@ -28,18 +29,26 @@ public class Hand {
         return true;
     }
 
+    /**
+     * Removes a card from the hand.
+     *
+     * @return true if the card was in the hand
+     */
     public boolean remove(Card card) {
         return cards.remove(card);
     }
 
+    /** @return true if the card is in the hand */
     public boolean contains(Card card) {
         return cards.contains(card);
     }
 
+    /** @return true when the hand holds {@link #MAX_SIZE} cards */
     public boolean isFull() {
         return cards.size() >= MAX_SIZE;
     }
 
+    /** @return number of cards in the hand */
     public int size() {
         return cards.size();
     }

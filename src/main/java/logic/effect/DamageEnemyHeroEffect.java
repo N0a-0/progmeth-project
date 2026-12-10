@@ -9,6 +9,7 @@ public class DamageEnemyHeroEffect implements Effect {
 
     private final int amount;
 
+    /** @param amount damage dealt to the enemy hero */
     public DamageEnemyHeroEffect(int amount) {
         this.amount = amount;
     }
@@ -18,6 +19,7 @@ public class DamageEnemyHeroEffect implements Effect {
         game.getOpponentOf(source).getHero().takeDamage(amount);
     }
 
+    /** @return damage dealt to the enemy hero */
     public int getAmount() {
         return amount;
     }

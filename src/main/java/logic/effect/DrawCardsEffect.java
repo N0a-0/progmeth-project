@@ -9,6 +9,10 @@ public class DrawCardsEffect implements Effect {
 
     private final int count;
 
+    /**
+     * @param count number of cards the source player draws
+     *              (drawing stops early if that player loses)
+     */
     public DrawCardsEffect(int count) {
         this.count = count;
     }
@@ -20,6 +24,7 @@ public class DrawCardsEffect implements Effect {
         }
     }
 
+    /** @return number of cards the source player draws */
     public int getCount() {
         return count;
     }

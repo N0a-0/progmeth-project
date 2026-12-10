@@ -9,6 +9,7 @@ import java.util.Random;
  */
 public class GameSetup {
 
+    /** Number of players in one game. */
     public static final int PLAYER_COUNT = 2;
 
     private final String[] playerNames = {"Player 1", "Player 2"};
@@ -65,6 +66,12 @@ public class GameSetup {
         return new GameManager(first, second, random);
     }
 
+    /**
+     * Builds the players and a new (not yet started) game that shuffles with a new random source.
+     *
+     * @return the new game
+     * @throws IllegalStateException if a player has not chosen a hero and a deck
+     */
     public GameManager createGame() {
         return createGame(new Random());
     }
@@ -79,6 +86,7 @@ public class GameSetup {
         }
     }
 
+    /** @return the player's display name, e.g. "Player 1" */
     public String getPlayerName(int playerIndex) {
         checkIndex(playerIndex);
         return playerNames[playerIndex];

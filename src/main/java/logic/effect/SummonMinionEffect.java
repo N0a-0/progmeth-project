@@ -15,11 +15,20 @@ public class SummonMinionEffect implements Effect {
     private final MinionCard minionCard;
     private final int count;
 
+    /**
+     * @param minionCard card used to create each minion
+     * @param count      how many minions to summon; the ones that do not fit on the board are skipped
+     */
     public SummonMinionEffect(MinionCard minionCard, int count) {
         this.minionCard = minionCard;
         this.count = count;
     }
 
+    /**
+     * Summons a single minion.
+     *
+     * @param minionCard card used to create the minion
+     */
     public SummonMinionEffect(MinionCard minionCard) {
         this(minionCard, 1);
     }
@@ -32,10 +41,12 @@ public class SummonMinionEffect implements Effect {
         }
     }
 
+    /** @return the card used to create the summoned minions */
     public MinionCard getMinionCard() {
         return minionCard;
     }
 
+    /** @return how many minions this effect tries to summon */
     public int getCount() {
         return count;
     }

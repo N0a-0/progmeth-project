@@ -5,9 +5,13 @@ package logic.card;
  * are allowed in one deck.
  */
 public enum Rarity {
+    /** Up to 2 copies in a deck. */
     COMMON(2),
+    /** Up to 2 copies in a deck. */
     RARE(2),
+    /** Up to 2 copies in a deck. */
     EPIC(2),
+    /** Only 1 copy in a deck. */
     LEGENDARY(1);
 
     private final int maxCopies;

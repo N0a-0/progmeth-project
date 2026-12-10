@@ -28,6 +28,7 @@ public abstract class BaseScreen extends StackPane implements Refreshable {
     private Node banner;
     private SequentialTransition bannerAnimation;
 
+    /** @param styleClass CSS class of this screen (added next to "screen") */
     protected BaseScreen(String styleClass) {
         getStyleClass().addAll("screen", styleClass);
     }
@@ -68,6 +69,7 @@ public abstract class BaseScreen extends StackPane implements Refreshable {
         getChildren().add(cover);
     }
 
+    /** Removes the cover, if one is shown. */
     protected void hideCover() {
         if (cover != null) {
             getChildren().remove(cover);
@@ -112,6 +114,7 @@ public abstract class BaseScreen extends StackPane implements Refreshable {
         bannerAnimation.play();
     }
 
+    /** Stops and removes the banner, if one is shown. */
     protected void hideBanner() {
         if (bannerAnimation != null) {
             bannerAnimation.stop();

@@ -15,6 +15,7 @@ import java.util.List;
  */
 public class Board {
 
+    /** Maximum number of minions on one side of the board. */
     public static final int MAX_SIZE = 5;
 
     private final List<Minion> minions = new ArrayList<>();
@@ -33,10 +34,16 @@ public class Board {
         minions.add(minion);
     }
 
+    /**
+     * Removes a minion from the board.
+     *
+     * @return true if the minion was on the board
+     */
     public boolean remove(Minion minion) {
         return minions.remove(minion);
     }
 
+    /** @return true if the minion is on this board */
     public boolean contains(Minion minion) {
         return minions.contains(minion);
     }
@@ -69,16 +76,23 @@ public class Board {
         return false;
     }
 
+    /**
+     * Keeps one slot free for a minion that is about to be placed, so
+     * {@link #hasSpace()} counts it as taken. Used while the sacrifices of a
+     * blood-cost minion are resolved.
+     */
     public void reserveSlot() {
         reservedSlots++;
     }
 
+    /** Frees one reserved slot. Does nothing if no slot is reserved. */
     public void releaseReservation() {
         if (reservedSlots > 0) {
             reservedSlots--;
         }
     }
 
+    /** @return number of minions on the board (reserved slots are not counted) */
     public int size() {
         return minions.size();
     }

@@ -12,6 +12,12 @@ public class SpellCard extends Card {
 
     private final Effect effect;
 
+    /**
+     * Creates a spell card.
+     *
+     * @param effect what happens when the spell is cast; must not be {@code null}
+     * @throws IllegalArgumentException if {@code effect} is {@code null}
+     */
     public SpellCard(String name, int manaCost, Rarity rarity, String description, Effect effect) {
         super(name, manaCost, rarity, description);
         if (effect == null) {
@@ -46,10 +52,12 @@ public class SpellCard extends Card {
         return new SpellCard(getName(), getManaCost(), getRarity(), getDescription(), effect);
     }
 
+    /** @return the effect applied when this spell is cast */
     public Effect getEffect() {
         return effect;
     }
 
+    /** @return true if the player must choose a target for this spell */
     public boolean requiresTarget() {
         return effect.requiresTarget();
     }

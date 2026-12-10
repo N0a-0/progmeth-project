@@ -21,6 +21,11 @@ public class Player {
     /** Number of spells this player has cast during the current turn. */
     private int spellsCastThisTurn;
 
+    /**
+     * @param name display name, e.g. "Player 1"
+     * @param hero the player's hero
+     * @param deck the player's deck
+     */
     public Player(String name, Hero hero, Deck deck) {
         this.name = name;
         this.hero = hero;
@@ -81,26 +86,32 @@ public class Player {
         return lost || hero.isDead();
     }
 
+    /** @return the player's display name */
     public String getName() {
         return name;
     }
 
+    /** @return the player's hero */
     public Hero getHero() {
         return hero;
     }
 
+    /** @return the player's deck */
     public Deck getDeck() {
         return deck;
     }
 
+    /** @return the player's hand */
     public Hand getHand() {
         return hand;
     }
 
+    /** @return the player's side of the board */
     public Board getBoard() {
         return board;
     }
 
+    /** @return the player's mana */
     public Mana getMana() {
         return mana;
     }

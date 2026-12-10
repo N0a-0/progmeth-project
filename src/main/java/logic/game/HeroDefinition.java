@@ -52,14 +52,17 @@ public class HeroDefinition {
         return heroPowerSupplier.get();
     }
 
+    /** @return true if the deck is one of this hero's decks */
     public boolean hasDeck(DeckDefinition deck) {
         return decks.contains(deck);
     }
 
+    /** @return the hero name */
     public String getName() {
         return name;
     }
 
+    /** @return short text about the hero, shown on the hero selection screen */
     public String getDescription() {
         return description;
     }
@@ -69,6 +72,7 @@ public class HeroDefinition {
         return portraitPath;
     }
 
+    /** @return the hero's pre-made decks (read-only) */
     public List<DeckDefinition> getDecks() {
         return decks;
     }

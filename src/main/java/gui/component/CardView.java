@@ -21,7 +21,7 @@ import logic.card.WeaponCard;
  *  |         art          |
  *  +----------------------+
  *  [       name ribbon     ]
- *             <>   rarity gem
+ *             &lt;&gt;   rarity gem
  *       description text
  *  (atk)      type      (hp)
  * </pre>
@@ -30,7 +30,9 @@ import logic.card.WeaponCard;
  */
 public class CardView extends StackPane {
 
+    /** Width of a card in pixels. */
     public static final double WIDTH = 120;
+    /** Height of a card in pixels. */
     public static final double HEIGHT = 170;
 
     // Offsets from the top of the card (inside the border).
@@ -50,6 +52,11 @@ public class CardView extends StackPane {
 
     private final Card card;
 
+    /**
+     * Draws the given card.
+     *
+     * @param card the card to show
+     */
     public CardView(Card card) {
         this.card = card;
         getStyleClass().addAll("card",
@@ -185,6 +192,7 @@ public class CardView extends StackPane {
         }
     }
 
+    /** @return the card shown by this view */
     public Card getCard() {
         return card;
     }

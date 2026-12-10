@@ -149,14 +149,17 @@ public class MinionCard extends Card {
                 trigger);
     }
 
+    /** @return attack of the minion this card summons */
     public int getAttack() {
         return attack;
     }
 
+    /** @return starting health of the minion this card summons */
     public int getHealth() {
         return health;
     }
 
+    /** @return number of own minions that must be sacrificed to play this card (0 for none) */
     public int getBloodCost() {
         return bloodCost;
     }
@@ -172,10 +175,12 @@ public class MinionCard extends Card {
         return owner.getBoard().size() >= bloodCost;
     }
 
+    /** @return true if the minion has the given keyword */
     public boolean hasKeyword(Keyword keyword) {
         return keywords.contains(keyword);
     }
 
+    /** @return a copy of the minion's keywords */
     public Set<Keyword> getKeywords() {
         return EnumSet.copyOf(keywords);
     }
@@ -185,6 +190,7 @@ public class MinionCard extends Card {
         return battlecry;
     }
 
+    /** @return true if this card has a Battlecry */
     public boolean hasBattlecry() {
         return battlecry != null;
     }
@@ -194,6 +200,7 @@ public class MinionCard extends Card {
         return battlecry != null && battlecry.requiresTarget();
     }
 
+    /** @return true if this card has a Deathrattle */
     public boolean hasDeathrattle() {
         return deathrattle != null;
     }

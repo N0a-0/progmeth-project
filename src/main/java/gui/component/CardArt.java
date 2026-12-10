@@ -22,6 +22,7 @@ import logic.card.WeaponCard;
  */
 public class CardArt extends StackPane {
 
+    /** Root folder of the card pictures. */
     public static final String FOLDER = "/images/cards/";
 
     /** Sub-folders of {@link #FOLDER}, searched in this order. "" is the folder itself. */
@@ -35,6 +36,13 @@ public class CardArt extends StackPane {
     /** Space between the frame border and the picture. */
     private static final double INSET = 2;
 
+    /**
+     * Builds the picture area: the card's image, or a placeholder icon if there is none.
+     *
+     * @param card   the card to show
+     * @param width  width in pixels
+     * @param height height in pixels
+     */
     public CardArt(Card card, double width, double height) {
         getStyleClass().addAll("card-art", "art-" + typeKey(card));
         CardView.fixSize(this, width, height);

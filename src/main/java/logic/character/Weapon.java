@@ -39,18 +39,22 @@ public class Weapon {
         }
     }
 
+    /** @return true when durability has reached 0 */
     public boolean isBroken() {
         return durability <= 0;
     }
 
+    /** @return the weapon name */
     public String getName() {
         return name;
     }
 
+    /** @return damage the hero deals when attacking with this weapon */
     public int getAttack() {
         return attack;
     }
 
+    /** @return number of attacks left before the weapon breaks */
     public int getDurability() {
         return durability;
     }

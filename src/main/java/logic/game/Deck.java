@@ -16,10 +16,17 @@ import java.util.function.Predicate;
  */
 public class Deck {
 
+    /** Number of cards in every deck. */
     public static final int STANDARD_SIZE = 20;
 
     private final List<Card> cards;
 
+    /**
+     * Creates a deck from a copy of the given list.
+     * The last card in the list is the top of the deck.
+     *
+     * @param cards the cards of the deck
+     */
     public Deck(List<Card> cards) {
         this.cards = new ArrayList<>(cards);
     }
@@ -66,6 +73,11 @@ public class Deck {
         return null;
     }
 
+    /**
+     * Shuffles the deck.
+     *
+     * @param random random source (a seeded one gives the same order in tests)
+     */
     public void shuffle(Random random) {
         Collections.shuffle(cards, random);
     }
@@ -76,10 +88,12 @@ public class Deck {
         shuffle(random);
     }
 
+    /** @return true if no cards are left */
     public boolean isEmpty() {
         return cards.isEmpty();
     }
 
+    /** @return number of cards left in the deck */
     public int size() {
         return cards.size();
     }

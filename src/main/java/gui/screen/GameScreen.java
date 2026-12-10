@@ -117,6 +117,11 @@ public class GameScreen extends BaseScreen {
     /** True after the first click on Surrender; the second click confirms. */
     private boolean surrenderArmed;
 
+    /**
+     * Builds the board and starts the countdown of the current turn.
+     *
+     * @param game a game whose mulligan is finished
+     */
     public GameScreen(GameManager game) {
         super("game");
         this.game = game;

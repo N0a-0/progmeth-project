@@ -6,7 +6,7 @@ import logic.effect.Effect;
  * Common base of heroes and minions: both have health, can be damaged,
  * and can attack once per turn.
  */
-public abstract class GameCharacter implements Damageable, Attacker {
+public abstract class GameCharacter implements Damageable {
 
     /** Number of attacks a character may make in one turn. */
     public static final int ATTACKS_PER_TURN = 1;
@@ -16,6 +16,13 @@ public abstract class GameCharacter implements Damageable, Attacker {
     private int health;
     private int attacksThisTurn;
 
+    /**
+     * Creates a character with full health.
+     *
+     * @param name      name shown in the game
+     * @param maxHealth starting and maximum health; must be greater than 0
+     * @throws IllegalArgumentException if {@code maxHealth <= 0}
+     */
     protected GameCharacter(String name, int maxHealth) {
         if (maxHealth <= 0) {
             throw new IllegalArgumentException("Max health must be > 0");
@@ -25,13 +32,16 @@ public abstract class GameCharacter implements Damageable, Attacker {
         this.health = maxHealth;
     }
 
+    /** @return the damage this character deals when it attacks */
+    public abstract int getAttack();
+
     /**
      * Extra condition for attacking that depends on the subclass
      * (e.g. a hero needs a weapon, a minion must not be asleep).
      */
     protected abstract boolean isReadyToAttack();
 
-    @Override
+    /** @return true if this character is allowed to attack right now */
     public boolean canAttack() {
         return !isDead()
                 && getAttack() > 0
@@ -39,7 +49,7 @@ public abstract class GameCharacter implements Damageable, Attacker {
                 && isReadyToAttack();
     }
 
-    @Override
+    /** Called by the game after this character has attacked. */
     public void onAttackPerformed() {
         attacksThisTurn++;
     }
@@ -88,12 +98,9 @@ public abstract class GameCharacter implements Damageable, Attacker {
         return maxHealth;
     }
 
+    /** @return the character's name */
     public String getName() {
         return name;
-    }
-
-    protected int getAttacksThisTurn() {
-        return attacksThisTurn;
     }
 
     @Override

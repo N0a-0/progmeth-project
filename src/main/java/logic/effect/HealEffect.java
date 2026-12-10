@@ -9,6 +9,7 @@ public class HealEffect implements Effect {
 
     private final int amount;
 
+    /** @param amount health restored to the chosen target (never above its maximum health) */
     public HealEffect(int amount) {
         this.amount = amount;
     }
@@ -25,6 +26,7 @@ public class HealEffect implements Effect {
         return true;
     }
 
+    /** @return health restored to the chosen target */
     public int getAmount() {
         return amount;
     }

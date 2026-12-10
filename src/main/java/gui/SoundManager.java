@@ -27,13 +27,21 @@ public final class SoundManager {
 
     /** Short sound effects. The file name is relative to {@value #SFX_FOLDER}. */
     public enum Sfx {
+        /** Any button is pressed. */
         CLICK("click.wav"),
+        /** A card is played. */
         CARD_PLAY("card_play.wav"),
+        /** A character attacks. */
         ATTACK("attack.wav"),
+        /** A hero power is used. */
         HERO_POWER("hero_power.wav"),
+        /** A turn begins. */
         TURN_START("turn_start.wav"),
+        /** Every second during the last seconds of a turn. */
         TIMER_TICK("timer_tick.wav"),
+        /** An action is refused. */
         ERROR("error.wav"),
+        /** The game ends with a winner. */
         VICTORY("victory.wav");
 
         private final String path;
@@ -42,6 +50,7 @@ public final class SoundManager {
             this.path = SFX_FOLDER + fileName;
         }
 
+        /** @return classpath path of the sound file */
         public String getPath() {
             return path;
         }
@@ -49,7 +58,9 @@ public final class SoundManager {
 
     /** Looping background tracks. The file name is relative to {@value #MUSIC_FOLDER}. */
     public enum Music {
+        /** Main menu and the screens before the game. */
         MENU("menu.mp3"),
+        /** During the game. */
         BATTLE("battle.mp3");
 
         private final String path;
@@ -58,6 +69,7 @@ public final class SoundManager {
             this.path = MUSIC_FOLDER + fileName;
         }
 
+        /** @return classpath path of the music file */
         public String getPath() {
             return path;
         }
@@ -163,6 +175,7 @@ public final class SoundManager {
     // Settings
     // ------------------------------------------------------------------
 
+    /** @return true if all sound is muted */
     public static boolean isMuted() {
         return muted;
     }
@@ -182,10 +195,12 @@ public final class SoundManager {
         }
     }
 
+    /** Switches between muted and unmuted (the M key calls this). */
     public static void toggleMute() {
         setMuted(!muted);
     }
 
+    /** @return sound effect volume from 0.0 (silent) to 1.0 (full) */
     public static double getSfxVolume() {
         return sfxVolume;
     }
@@ -195,6 +210,7 @@ public final class SoundManager {
         sfxVolume = clamp(volume);
     }
 
+    /** @return music volume from 0.0 (silent) to 1.0 (full) */
     public static double getMusicVolume() {
         return musicVolume;
     }

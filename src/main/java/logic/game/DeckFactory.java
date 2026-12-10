@@ -117,6 +117,10 @@ public final class DeckFactory {
                 .build();
     }
 
+    /**
+     * Iron Knight "Iron Charge": Charge minions and weapons for steady pressure.
+     * 14 minions + 4 spells + 2 weapons.
+     */
     public static List<Card> knightIronCharge() {
         return new CardList()
                 .add(CardLibrary::emberImp, 2)
@@ -158,6 +162,10 @@ public final class DeckFactory {
                 .build();
     }
 
+    /**
+     * Flame Mage "Arcane Control": draw cards and heal to survive, then finish with
+     * blood-cost giants. 12 minions + 8 spells.
+     */
     public static List<Card> mageArcaneControl() {
         return new CardList()
                 .add(CardLibrary::emberImp, 2)
@@ -200,6 +208,10 @@ public final class DeckFactory {
                 .build();
     }
 
+    /**
+     * Shadow Hunter "Beast Pack": minions with Deathrattle that keep the board full.
+     * 16 minions + 4 spells.
+     */
     public static List<Card> hunterBeastPack() {
         return new CardList()
                 .add(CardLibrary::emberImp, 2)

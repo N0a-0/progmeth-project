@@ -13,6 +13,10 @@ public abstract class CharacterView<T extends GameCharacter> extends VBox implem
 
     private final T character;
 
+    /**
+     * @param character  the hero or minion shown by this view
+     * @param styleClass extra CSS class, e.g. "hero" or "minion"
+     */
     protected CharacterView(T character, String styleClass) {
         this.character = character;
         getStyleClass().addAll("character", styleClass);
@@ -20,6 +24,7 @@ public abstract class CharacterView<T extends GameCharacter> extends VBox implem
         setSpacing(4);
     }
 
+    /** @return the hero or minion shown by this view */
     public T getCharacter() {
         return character;
     }
@@ -44,6 +49,7 @@ public abstract class CharacterView<T extends GameCharacter> extends VBox implem
         setStyleFlag("sacrificed", on);
     }
 
+    /** Adds the CSS class when {@code on} is true, otherwise removes it. */
     protected void setStyleFlag(String styleClass, boolean on) {
         getStyleClass().remove(styleClass);
         if (on) {

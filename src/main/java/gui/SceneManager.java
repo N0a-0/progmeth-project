@@ -25,7 +25,9 @@ import java.net.URL;
  */
 public final class SceneManager {
 
+    /** Width of the game window in pixels. */
     public static final double WIDTH = 1280;
+    /** Height of the game window in pixels. */
     public static final double HEIGHT = 760;
     private static final String STYLESHEET = "/css/style.css";
 
@@ -66,6 +68,7 @@ public final class SceneManager {
         screen.refresh();
     }
 
+    /** Plays the menu music and shows the main menu. */
     public static void showMainMenu() {
         SoundManager.playMusic(SoundManager.Music.MENU);
         show(new MainMenuScreen());
@@ -80,10 +83,24 @@ public final class SceneManager {
         showHeroSelect(new GameSetup(), 0, false);
     }
 
+    /**
+     * Shows the hero selection screen of one player.
+     *
+     * @param setup             choices made so far
+     * @param playerIndex       0 for Player 1, 1 for Player 2
+     * @param showHandoverCover true to cover the screen until the player is ready
+     *                          (used when the computer is passed to Player 2)
+     */
     public static void showHeroSelect(GameSetup setup, int playerIndex, boolean showHandoverCover) {
         show(new HeroSelectScreen(setup, playerIndex, showHandoverCover));
     }
 
+    /**
+     * Shows the deck selection screen of one player. The player must have chosen a hero.
+     *
+     * @param setup       choices made so far
+     * @param playerIndex 0 for Player 1, 1 for Player 2
+     */
     public static void showDeckSelect(GameSetup setup, int playerIndex) {
         show(new DeckSelectScreen(setup, playerIndex));
     }
@@ -95,15 +112,26 @@ public final class SceneManager {
         show(new MulliganScreen(game, 0));
     }
 
+    /**
+     * Shows the mulligan screen of one player.
+     *
+     * @param game        the started game
+     * @param playerIndex 0 for Player 1, 1 for Player 2
+     */
     public static void showMulligan(GameManager game, int playerIndex) {
         show(new MulliganScreen(game, playerIndex));
     }
 
+    /** Plays the battle music and shows the game board. */
     public static void showGame(GameManager game) {
         SoundManager.playMusic(SoundManager.Music.BATTLE);
         show(new GameScreen(game));
     }
 
+    /**
+     * Stops the music, plays the victory sound if there is a winner,
+     * and shows the game over screen.
+     */
     public static void showGameOver(GameManager game) {
         SoundManager.stopMusic();
         // A draw has no winner, so there is nothing to celebrate.
@@ -113,6 +141,7 @@ public final class SceneManager {
         show(new GameOverScreen(game));
     }
 
+    /** @return the game window, or {@code null} before {@link #init} is called */
     public static Stage getStage() {
         return stage;
     }

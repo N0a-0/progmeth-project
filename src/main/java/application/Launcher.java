@@ -10,6 +10,11 @@ public final class Launcher {
     private Launcher() {
     }
 
+    /**
+     * Starts the game.
+     *
+     * @param args command-line arguments, passed on to JavaFX
+     */
     public static void main(String[] args) {
         Main.main(args);
     }

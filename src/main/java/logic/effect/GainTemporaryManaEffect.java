@@ -9,6 +9,7 @@ public class GainTemporaryManaEffect implements Effect {
 
     private final int amount;
 
+    /** @param amount mana added for this turn only */
     public GainTemporaryManaEffect(int amount) {
         this.amount = amount;
     }
@@ -18,6 +19,7 @@ public class GainTemporaryManaEffect implements Effect {
         source.getMana().addTemporary(amount);
     }
 
+    /** @return mana added for this turn only */
     public int getAmount() {
         return amount;
     }

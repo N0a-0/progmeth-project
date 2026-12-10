@@ -10,7 +10,9 @@ package logic.game;
  */
 public class TurnTimer {
 
+    /** Time limit in seconds for the first {@link #EARLY_TURN_COUNT} turns. */
     public static final int EARLY_TURN_SECONDS = 45;
+    /** Time limit in seconds for every later turn. */
     public static final int NORMAL_TURN_SECONDS = 75;
     /** Turns with number up to this value use the early time limit. */
     public static final int EARLY_TURN_COUNT = 2;
@@ -65,18 +67,22 @@ public class TurnTimer {
         running = false;
     }
 
+    /** @return true while the countdown is going */
     public boolean isRunning() {
         return running;
     }
 
+    /** @return true if the last countdown ran out (false if it was stopped early) */
     public boolean isExpired() {
         return timeLimit > 0 && remainingSeconds == 0;
     }
 
+    /** @return seconds left in the current turn */
     public int getRemainingSeconds() {
         return remainingSeconds;
     }
 
+    /** @return time limit of the current turn in seconds (0 before the first start) */
     public int getTimeLimit() {
         return timeLimit;
     }

@@ -21,6 +21,14 @@ public abstract class HeroPower {
     private final String description;
     private boolean usedThisTurn;
 
+    /**
+     * Sets the data shared by all hero powers.
+     *
+     * @param name        name shown on the hero power button
+     * @param manaCost    mana paid to use the power; must not be negative
+     * @param description short text that explains the power to the player
+     * @throws IllegalArgumentException if {@code manaCost} is negative
+     */
     protected HeroPower(String name, int manaCost, String description) {
         if (manaCost < 0) {
             throw new IllegalArgumentException("Mana cost must not be negative");
@@ -77,18 +85,25 @@ public abstract class HeroPower {
         usedThisTurn = true;
     }
 
+    /**
+     * Marks the power as unused so it can be used again
+     * (at the start of the owner's turn, or by Shadowblade's Battlecry).
+     */
     public void resetForNewTurn() {
         usedThisTurn = false;
     }
 
+    /** @return true if the power has already been used this turn */
     public boolean isUsedThisTurn() {
         return usedThisTurn;
     }
 
+    /** @return the name of the power */
     public String getName() {
         return name;
     }
 
+    /** @return mana needed to use the power */
     public int getManaCost() {
         return manaCost;
     }

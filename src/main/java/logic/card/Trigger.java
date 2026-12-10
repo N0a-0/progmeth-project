@@ -11,6 +11,11 @@ import logic.effect.Effect;
  */
 public record Trigger(TriggerType type, Effect effect) {
 
+    /**
+     * Checks that both parts are given.
+     *
+     * @throws IllegalArgumentException if {@code type} or {@code effect} is {@code null}
+     */
     public Trigger {
         if (type == null || effect == null) {
             throw new IllegalArgumentException("A trigger needs a type and an effect");

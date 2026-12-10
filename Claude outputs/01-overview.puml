@@ -1,0 +1,137 @@
+@startuml
+left to right direction
+hide members
+class application.Launcher
+class application.Main
+class gui.ImageCache
+interface gui.Refreshable
+class gui.SceneManager
+class gui.SoundManager
+enum gui.SoundManager$Sfx
+enum gui.SoundManager$Music
+class gui.component.CardArt
+class gui.component.CardView
+abstract class gui.component.CharacterView
+class gui.component.HeroPortrait
+class gui.component.HeroView
+class gui.component.MinionView
+abstract class gui.screen.BaseScreen
+class gui.screen.DeckSelectScreen
+class gui.screen.GameOverScreen
+class gui.screen.GameScreen
+enum gui.screen.GameScreen$Mode
+interface gui.screen.GameScreen$GameAction
+class gui.screen.HeroSelectScreen
+class gui.screen.MainMenuScreen
+class gui.screen.MulliganScreen
+abstract class gui.screen.SelectionScreen
+abstract class logic.card.Card
+class logic.card.CardLibrary
+enum logic.card.Keyword
+class logic.card.MinionCard
+class logic.card.PlayContext
+enum logic.card.Rarity
+class logic.card.SpellCard
+class logic.card.Trigger
+enum logic.card.TriggerType
+class logic.card.WeaponCard
+class logic.character.BloodBulwarkPower
+class logic.character.BloodFlamePower
+interface logic.character.Damageable
+class logic.character.DarkPactPower
+abstract class logic.character.GameCharacter
+class logic.character.Hero
+abstract class logic.character.HeroPower
+class logic.character.Minion
+class logic.character.RatOfferingPower
+class logic.character.Weapon
+class logic.effect.AddCardToHandEffect
+class logic.effect.CompositeEffect
+class logic.effect.DamageAllEnemyMinionsEffect
+class logic.effect.DamageEnemyHeroEffect
+class logic.effect.DamageMinionEffect
+class logic.effect.DamagePerSpellEffect
+class logic.effect.DealDamageEffect
+class logic.effect.DestroyFriendlyMinionEffect
+class logic.effect.DrawCardsEffect
+class logic.effect.DrawSpellEffect
+interface logic.effect.Effect
+class logic.effect.GainArmorEffect
+class logic.effect.GainAttackEffect
+class logic.effect.GainTemporaryManaEffect
+class logic.effect.HealEffect
+class logic.effect.RefreshHeroPowerEffect
+class logic.effect.SpendArmorDamageEffect
+class logic.effect.SummonMinionEffect
+class logic.game.Board
+class logic.game.Deck
+class logic.game.DeckDefinition
+class logic.game.DeckFactory
+class logic.game.DeckFactory$CardList
+enum logic.game.DrawResult
+class logic.game.GameManager
+enum logic.game.GameManager$Phase
+class logic.game.GameSetup
+class logic.game.Hand
+class logic.game.HeroDefinition
+class logic.game.HeroRoster
+class logic.game.InvalidActionException
+class logic.game.Mana
+class logic.game.Player
+class logic.game.TurnTimer
+class javafx.scene.layout.VBox
+class javafx.scene.layout.StackPane
+class javafx.application.Application
+class java.lang.Exception
+javafx.application.Application <|-- application.Main
+gui.SoundManager +.. gui.SoundManager$Sfx
+gui.SoundManager +.. gui.SoundManager$Music
+javafx.scene.layout.StackPane <|-- gui.component.CardArt
+javafx.scene.layout.StackPane <|-- gui.component.CardView
+javafx.scene.layout.VBox <|-- gui.component.CharacterView
+gui.Refreshable <|.. gui.component.CharacterView
+javafx.scene.layout.StackPane <|-- gui.component.HeroPortrait
+gui.component.CharacterView <|-- gui.component.HeroView
+gui.component.CharacterView <|-- gui.component.MinionView
+javafx.scene.layout.StackPane <|-- gui.screen.BaseScreen
+gui.Refreshable <|.. gui.screen.BaseScreen
+gui.screen.SelectionScreen <|-- gui.screen.DeckSelectScreen
+gui.screen.BaseScreen <|-- gui.screen.GameOverScreen
+gui.screen.BaseScreen <|-- gui.screen.GameScreen
+gui.screen.GameScreen +.. gui.screen.GameScreen$Mode
+gui.screen.GameScreen +.. gui.screen.GameScreen$GameAction
+gui.screen.SelectionScreen <|-- gui.screen.HeroSelectScreen
+gui.screen.BaseScreen <|-- gui.screen.MainMenuScreen
+gui.screen.BaseScreen <|-- gui.screen.MulliganScreen
+gui.screen.BaseScreen <|-- gui.screen.SelectionScreen
+logic.card.Card <|-- logic.card.MinionCard
+logic.card.Card <|-- logic.card.SpellCard
+logic.card.Card <|-- logic.card.WeaponCard
+logic.character.HeroPower <|-- logic.character.BloodBulwarkPower
+logic.character.HeroPower <|-- logic.character.BloodFlamePower
+logic.character.HeroPower <|-- logic.character.DarkPactPower
+logic.character.Damageable <|.. logic.character.GameCharacter
+logic.character.GameCharacter <|-- logic.character.Hero
+logic.character.GameCharacter <|-- logic.character.Minion
+logic.character.HeroPower <|-- logic.character.RatOfferingPower
+logic.effect.Effect <|.. logic.effect.AddCardToHandEffect
+logic.effect.Effect <|.. logic.effect.CompositeEffect
+logic.effect.Effect <|.. logic.effect.DamageAllEnemyMinionsEffect
+logic.effect.Effect <|.. logic.effect.DamageEnemyHeroEffect
+logic.effect.Effect <|.. logic.effect.DamageMinionEffect
+logic.effect.Effect <|.. logic.effect.DamagePerSpellEffect
+logic.effect.Effect <|.. logic.effect.DealDamageEffect
+logic.effect.Effect <|.. logic.effect.DestroyFriendlyMinionEffect
+logic.effect.Effect <|.. logic.effect.DrawCardsEffect
+logic.effect.Effect <|.. logic.effect.DrawSpellEffect
+logic.effect.Effect <|.. logic.effect.GainArmorEffect
+logic.effect.Effect <|.. logic.effect.GainAttackEffect
+logic.effect.Effect <|.. logic.effect.GainTemporaryManaEffect
+logic.effect.Effect <|.. logic.effect.HealEffect
+logic.effect.Effect <|.. logic.effect.RefreshHeroPowerEffect
+logic.effect.Effect <|.. logic.effect.SpendArmorDamageEffect
+logic.effect.Effect <|.. logic.effect.SummonMinionEffect
+logic.game.DeckFactory +.. logic.game.DeckFactory$CardList
+logic.game.GameManager +.. logic.game.GameManager$Phase
+java.lang.Exception <|-- logic.game.InvalidActionException
+@enduml

@@ -20,6 +20,13 @@ public class Minion extends GameCharacter {
     private boolean summoningSick;
     private boolean destroyed;
 
+    /**
+     * Creates a minion from its card. It starts with the card's attack and health
+     * and with summoning sickness.
+     *
+     * @param card  the card this minion comes from
+     * @param owner the player who controls this minion
+     */
     public Minion(MinionCard card, Player owner) {
         super(card.getName(), card.getHealth());
         this.card = card;
@@ -62,22 +69,30 @@ public class Minion extends GameCharacter {
         return destroyed || super.isDead();
     }
 
+    /**
+     * @return true if the minion was summoned this turn
+     *         (it can still attack if it has {@link Keyword#CHARGE})
+     */
     public boolean isSummoningSick() {
         return summoningSick;
     }
 
+    /** @return true if this minion's card has the given keyword */
     public boolean hasKeyword(Keyword keyword) {
         return card.hasKeyword(keyword);
     }
 
+    /** @return the card this minion was created from */
     public MinionCard getCard() {
         return card;
     }
 
+    /** @return the player who controls this minion */
     public Player getOwner() {
         return owner;
     }
 
+    /** @return true if this minion has a Deathrattle */
     public boolean hasDeathrattle() {
         return card.hasDeathrattle();
     }
